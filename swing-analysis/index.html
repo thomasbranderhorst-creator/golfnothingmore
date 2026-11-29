@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Can AI read your golf swing? &middot; Golf, nothing more</title>
+<meta name="description" content="We gave Claude two of our swings and one prompt. Here is what came back, plus the prompt and a step by step guide to try it yourself.">
+<meta property="og:title" content="Can AI read your golf swing?">
+<meta property="og:description" content="The exact prompt we used, and a step by step guide to make your own swing analysis with Claude.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://golfnothingmore.com/swing-analysis/driver.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://golfnothingmore.com/swing-analysis/">
+<link rel="alternate" hreflang="nl" href="https://golfnothingmore.com/nl/swing-analyse/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<script defer src="https://plausible.io/js/pa-jfuoECYdUyseGoZYZfrYs.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<style>
+:root{--bg:#F9F2E9;--panel:#FDFAF4;--fg:#101A15;--dim:#5C6A61;--rule:#E3D9C6;--mark:#14512F;
+--accent:#A85814;--paper:#F2EAD5;
+--display:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"Newsreader",Georgia,serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1511;--panel:#141D18;--fg:#E6EDE6;
+--dim:#97A69C;--rule:#2A3630;--mark:#8FC9A8;--accent:#E0974C;--paper:#0E1511;color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.55;
+margin:0;padding-inline:16px;padding-block:1.4rem 3rem}
+.wrap{max-width:34rem;margin:0 auto}
+.lang{text-align:right;font-family:var(--display);font-size:.78rem;margin:0 0 1rem}
+.lang a{color:var(--dim);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:.25rem .7rem}
+.eyebrow{font-family:var(--display);font-size:.68rem;font-weight:600;letter-spacing:.14em;
+text-transform:uppercase;color:var(--dim);margin:0;text-align:center}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,7vw,2.4rem);line-height:1.08;
+letter-spacing:-.02em;margin:.5rem 0 0;text-align:center}
+h2{font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:-.01em;margin:2.6rem 0 .6rem}
+h3{font-family:var(--display);font-weight:700;font-size:1.05rem;margin:0 0 .5rem}
+.lede{text-align:center;color:var(--dim);margin:1rem auto 0;max-width:28rem}
+.swings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:1.8rem}
+@media (max-width:30rem){.swings{grid-template-columns:1fr}}
+.swing{background:var(--panel);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.swing video{width:100%;aspect-ratio:9/16;display:block;background:#000;object-fit:cover}
+.swing .txt{padding:.9rem .9rem 1rem}
+.tag{font-family:var(--display);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.swing ul{margin:.3rem 0 .7rem;padding-left:1.1rem;font-size:.95rem}
+.swing li{margin:.15rem 0}
+.k{font-family:var(--display);font-size:.78rem;font-weight:600}
+.k.ok{color:var(--mark)}.k.fix{color:var(--accent)}
+.note{border-left:3px solid var(--accent);padding:.2rem 0 .2rem .9rem;margin:1.6rem 0 0;color:var(--fg)}
+.promptbox{position:relative;background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin-top:.8rem}
+.promptbox pre{margin:0;padding:1rem;font-family:var(--mono);font-size:.82rem;line-height:1.5;
+white-space:pre-wrap;word-wrap:break-word;max-height:24rem;overflow:auto}
+button{font-family:var(--display);font-weight:700;font-size:1.05rem;border:0;border-radius:999px;
+padding:.9rem 1.4rem;background:var(--mark);color:var(--paper);cursor:pointer;width:100%;margin-top:.8rem}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:.6rem 0 0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 1rem 2.6rem}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.8rem;height:1.8rem;border-radius:50%;
+background:var(--mark);color:var(--paper);font-family:var(--display);font-weight:700;font-size:.9rem;
+display:flex;align-items:center;justify-content:center}
+ol.steps b{font-family:var(--display);font-weight:600}
+.fine{font-size:.9rem;color:var(--dim)}
+footer{margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1rem;font-size:.85rem;
+color:var(--dim);text-align:center}
+footer a{color:var(--mark)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="lang"><a href="/nl/swing-analyse/" hreflang="nl" lang="nl">Nederlands</a></p>
+
+<p class="eyebrow">Golf, nothing more</p>
+<h1>Can AI read your golf swing?</h1>
+<p class="lede">We're not golf coaches. So we gave Claude two of our swings and one prompt. This is what came back, unedited.</p>
+
+<div class="swings">
+  <div class="swing">
+    <video src="driver.mp4" poster="driver.jpg" muted loop playsinline controls preload="metadata"></video>
+    <div class="txt">
+      <p class="tag">Driver &middot; face-on</p>
+      <p class="k ok">What works</p>
+      <ul>
+        <li>Strong shoulder turn</li>
+        <li>Head stable behind the ball</li>
+        <li>Tempo about 3:1 (backswing vs downswing)</li>
+        <li>Balanced finish</li>
+      </ul>
+      <p class="k fix">To improve</p>
+      <ul>
+        <li>Hips open too late</li>
+        <li>Weight stays back until impact</li>
+        <li>Head and upper body drop in the downswing</li>
+      </ul>
+      <p class="k">Drill</p>
+      <ul><li>Step drill: start with your feet together, step the lead foot toward the target during the backswing and swing straight through.</li></ul>
+    </div>
+  </div>
+  <div class="swing">
+    <video src="iron.mp4" poster="iron.jpg" muted loop playsinline controls preload="metadata"></video>
+    <div class="txt">
+      <p class="tag">Iron &middot; face-on</p>
+      <p class="k ok">What works</p>
+      <ul>
+        <li>Compact backswing, straight lead arm</li>
+        <li>Hands ahead of the ball at impact</li>
+        <li>Weight moves to the lead side</li>
+        <li>Nice, full finish</li>
+      </ul>
+      <p class="k fix">To improve</p>
+      <ul>
+        <li>Head and upper body drop in the downswing</li>
+        <li>Hips open too late</li>
+        <li>Backswing too quick (tempo about 2:1)</li>
+      </ul>
+      <p class="k">Drill</p>
+      <ul><li>Count drill: backswing on "one, two, three", strike on "four". Keep your cap at the same height through the whole swing.</li></ul>
+    </div>
+  </div>
+</div>
+
+<p class="note">Two different swings, and both got "hips open too late" and "head drops". Could be true for both of us. Could also be what it tells everyone. Try it on your own swing and tell us which one it is.</p>
+
+<h2>The prompt</h2>
+<p>Copy all of it. Paste it in the same message as your video.</p>
+<div class="promptbox"><pre id="prompt">Analyse my golf swing in the attached video.
+
+How to do it:
+1. Watch the whole video first. Find the swing(s), work out whether it's a driver or an iron, and from which angle it was filmed (face-on or down-the-line).
+2. Use a pose model (e.g. YOLO11-pose) to track the joints frame by frame. Base your conclusions on measurements, not just on what it looks like:
+   - head movement (sideways and up/down) relative to address
+   - hip turn and shift of the hip center at the top and at impact
+   - shoulder turn vs. hip turn
+   - tempo: backswing duration divided by downswing duration
+3. Make a vertical video (1080×1920) with:
+   - a short title card
+   - the swing with a skeleton overlay and a fixed line marking the head position at address
+   - freeze frames at address, top, impact and finish, each with a card: green ✓ for what works, orange ! for things to improve
+   - a slow-motion replay of the downswing showing the main fault
+   - a summary: what works, what to improve, and one concrete drill
+4. Be honest and specific, no generic praise. Short sentences in plain language.
+5. Say what you can't judge from this camera angle (e.g. swing path or clubface) and what extra video would be needed for that.
+
+Deliver the video as an mp4 and give a short summary of the key points in the chat.</pre></div>
+<button type="button" id="copy">Copy the prompt</button>
+
+<h2>How to make your own swing analysis with Claude</h2>
+<ol class="steps">
+  <li><b>Create an account.</b> Go to claude.ai or download the Claude app and sign up. A free account works, a paid plan runs smoother because this is a heavy job.</li>
+  <li><b>Check one setting.</b> Go to Settings, then Capabilities, and make sure "Create and edit files" is switched on. Claude needs it to make files, including your video.</li>
+  <li><b>Film your swing.</b> Phone at hip height, 3 to 4 metres away. Film from the front (face-on) or from behind along your target line (down-the-line). Your whole body and the club must be in frame. Slow motion is fine.</li>
+  <li><b>Trim the video.</b> Keep only the swing, with a few seconds before and after. A short video is processed faster and better.</li>
+  <li><b>Start a new chat.</b> Tap the + button and upload your video as the original file. A video forwarded through WhatsApp is compressed and gives a worse result.</li>
+  <li><b>Paste the prompt.</b> Copy the prompt above, paste it in the same message and send.</li>
+  <li><b>Be patient.</b> Claude first installs a few tools and then analyses your swing frame by frame. This can take 5 to 10 minutes. Just leave the chat open.</li>
+  <li><b>Download.</b> You get an mp4 you can save and share. Didn't work the first time? Type "try again" or send a shorter video.</li>
+</ol>
+
+<p class="fine">Claude is not a golf coach and neither are we. From one camera angle it can't judge everything, like swing path or clubface. Use it as a second pair of eyes, not as the final word.</p>
+
+<footer>
+  <p><a href="https://golfnothingmore.com/">golfnothingmore.com</a></p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var btn = document.getElementById('copy');
+  var label = btn.textContent;
+  btn.addEventListener('click', function(){
+    var text = document.getElementById('prompt').textContent;
+    function done(){
+      btn.textContent = 'Copied';
+      setTimeout(function(){ btn.textContent = label; }, 2000);
+      try { plausible('Prompt copied', { props: { lang: document.documentElement.lang } }); } catch(e){}
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('prompt'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); done(); } catch(e){}
+    }
+  });
+  var vids = document.querySelectorAll('video');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.play().catch(function(){}); } else { e.target.pause(); } });
+    }, { threshold: .5 });
+    vids.forEach(function(v){ io.observe(v); });
+  }
+})();
+</script>
+</body>
+</html>
