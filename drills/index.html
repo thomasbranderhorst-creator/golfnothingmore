@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drills &middot; Golf, nothing more</title>
-<meta name="description" content="Every golf drill I try, in one place, with links to the golfers who made them. I'm a beginner, so I test them on the range.">
+<meta name="description" content="Every golf drill I try, in one place, with links to the golfers who made them. I&#x27;m a beginner, so I test them on the range.">
 <meta property="og:title" content="Drills">
 <meta property="og:description" content="Every golf drill I try, in one place, with links to the golfers who made them.">
 <meta property="og:type" content="website">
@@ -24,37 +24,48 @@
 </script>
 <style>
 :root{--bg:#F9F2E9;--panel:#FDFAF4;--fg:#101A15;--dim:#5C6A61;--rule:#E3D9C6;--mark:#14512F;
---accent:#A85814;--paper:#F2EAD5;
+--accent:#A85814;--paper:#F2EAD5;--ink:#101A15;
 --display:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"Newsreader",Georgia,serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1511;--panel:#141D18;--fg:#E6EDE6;
---dim:#97A69C;--rule:#2A3630;--mark:#8FC9A8;--accent:#E0974C;--paper:#0E1511;color-scheme:dark}}
+--dim:#97A69C;--rule:#2A3630;--mark:#8FC9A8;--accent:#E0974C;--paper:#0E1511;--ink:#E6EDE6;color-scheme:dark}}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.55;
 margin:0;padding-inline:16px;padding-block:1.4rem 3rem}
-.wrap{max-width:34rem;margin:0 auto}
+.wrap{max-width:44rem;margin:0 auto}
+.text{max-width:34rem}
 .lang{text-align:right;font-family:var(--display);font-size:.78rem;margin:0 0 1rem}
 .lang a{color:var(--dim);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:.25rem .7rem}
 .eyebrow{font-family:var(--display);font-size:.68rem;font-weight:600;letter-spacing:.14em;
 text-transform:uppercase;color:var(--dim);margin:0;text-align:center}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,7vw,2.4rem);line-height:1.08;
 letter-spacing:-.02em;margin:.5rem 0 0;text-align:center}
-h2{font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:-.01em;margin:2.6rem 0 .6rem}
-h3{font-family:var(--display);font-weight:700;font-size:1.15rem;margin:.2rem 0 .3rem}
+h2{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.01em;margin:3rem 0 .3rem}
+.sub{color:var(--dim);margin:0 0 1rem}
+h4{font-family:var(--display);font-weight:600;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:1.6rem 0 .6rem}
 .lede{text-align:center;color:var(--dim);margin:1rem auto 0;max-width:28rem}
-.drill{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:1rem 1rem 1.1rem;margin-top:1rem}
-.tag{font-family:var(--display);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0}
-.by{font-family:var(--display);font-size:.85rem;color:var(--dim);margin:0 0 .7rem}
-.by a{color:var(--mark)}
-.k{font-family:var(--display);font-size:.78rem;font-weight:600;color:var(--mark);margin:.8rem 0 .2rem}
-.drill ol{margin:.2rem 0 0;padding-left:1.2rem;font-size:.97rem}
-.drill li{margin:.2rem 0}
-.drill p{margin:.2rem 0}
-.thumb{display:block;width:180px;max-width:60%;margin:1rem auto 0;border-radius:10px;overflow:hidden;border:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:30rem){.grid{gap:8px}}
+.tile{min-width:0}
+.thumb{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:var(--panel)}
 .thumb img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
-.thumb + .watch{margin-top:.6rem}
-.watch{display:block;text-align:center;font-family:var(--display);font-weight:600;font-size:.95rem;border:1px solid var(--rule);
-border-radius:999px;padding:.7rem 1.1rem;color:var(--fg);text-decoration:none;margin-top:1rem}
-.watch:hover{border-color:var(--mark);color:var(--mark)}
+.tile .t{font-family:var(--display);font-weight:700;font-size:.92rem;line-height:1.25;margin:.5rem 0 .1rem}
+.tile .by{font-family:var(--display);font-size:.78rem;color:var(--dim);margin:0;overflow-wrap:anywhere}
+.tile .more{font-family:var(--display);font-weight:600;font-size:.8rem;color:var(--mark);background:none;border:0;padding:.3rem 0;cursor:pointer}
+@media (max-width:30rem){.tile .t{font-size:.8rem}.tile .by{font-size:.7rem}}
+.ep{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:9/16;border:2px dashed var(--ink);
+border-radius:10px;font-family:var(--display);font-weight:700;text-align:center;padding:.5rem}
+.ep b{font-size:1rem}.ep span{font-weight:500;font-size:.75rem;color:var(--dim);margin-top:.2rem}
+a.ep{color:var(--fg);text-decoration:none}
+dialog{border:1px solid var(--rule);border-radius:14px;background:var(--panel);color:var(--fg);padding:1.2rem 1.2rem 1.3rem;
+max-width:30rem;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .tag{font-family:var(--display);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0}
+dialog h3{font-family:var(--display);font-weight:700;font-size:1.2rem;margin:.2rem 0 .2rem}
+dialog .by{font-family:var(--display);font-size:.85rem;color:var(--dim);margin:0 0 .6rem}
+dialog .by a{color:var(--mark)}
+dialog .k{font-family:var(--display);font-size:.78rem;font-weight:600;color:var(--mark);margin:.9rem 0 .2rem}
+dialog p{margin:.2rem 0}dialog ol{margin:.2rem 0 0;padding-left:1.2rem}dialog li{margin:.2rem 0}
+dialog .x{position:absolute;top:.6rem;right:.8rem;background:none;border:0;font-size:1.5rem;line-height:1;color:var(--dim);cursor:pointer}
 .cta{display:block;text-align:center;font-family:var(--display);font-weight:700;font-size:1.05rem;border-radius:999px;
 padding:.9rem 1.4rem;background:var(--mark);color:var(--paper);text-decoration:none;margin-top:.8rem}
 .cta.alt{background:transparent;color:var(--mark);border:1px solid var(--mark)}
@@ -70,56 +81,160 @@ footer a{color:var(--mark)}
 
 <p class="eyebrow">Golf, nothing more</p>
 <h1>Drills</h1>
-<p class="lede">Every drill I try, in one place. I'm a beginner, so I test them on the range.</p>
+<p class="lede">Every drill I try, in one place. I&#x27;m a beginner, so I test them on the range.</p>
 
 <h2>The idea</h2>
+<div class="text">
 <p>Tyler Coonts (<a href="https://www.instagram.com/tylercoonts/" rel="noopener" target="_blank">@tylercoonts</a>) puts it well: at home you experiment and exaggerate. Try different feels, build up length and speed. When something starts to feel different, go and check it on the range. And don't worry about making pretty swings at home.</p>
 <p>His three rules for making a change: slow it down, a lot. Exaggerate, more than you think you should. And film everything.</p>
 <p>That's how I use the drills on this page.</p>
-<a class="thumb" href="https://www.instagram.com/reel/Dc6K1rKMtJd/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/drills/img/the-idea-driver.jpg" width="360" height="640" alt="Screenshot from the video by Tyler Coonts" loading="lazy"></a>
-<a class="watch" href="https://www.instagram.com/reel/Dc6K1rKMtJd/" target="_blank" rel="noopener" data-id="the-idea-driver">Watch his video with a driver on Instagram &#8599;</a>
-<a class="thumb" href="https://www.instagram.com/reel/DgIowGRO_ZO/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/drills/img/the-idea-iron.jpg" width="360" height="640" alt="Screenshot from the video by Tyler Coonts" loading="lazy"></a>
-<a class="watch" href="https://www.instagram.com/reel/DgIowGRO_ZO/" target="_blank" rel="noopener" data-id="the-idea-iron">Watch his video with an iron on Instagram &#8599;</a>
+</div>
+<div class="grid">
+  <div class="tile">
+    <a class="thumb" href="https://www.instagram.com/reel/Dc6K1rKMtJd/" target="_blank" rel="noopener" data-id="the-idea-driver"><img src="/drills/img/the-idea-driver.jpg" width="360" height="640" alt="Screenshot from the video by Tyler Coonts" loading="lazy"></a>
+    <p class="t">With a driver</p>
+    <p class="by">Tyler Coonts</p>
+  </div>
+  <div class="tile">
+    <a class="thumb" href="https://www.instagram.com/reel/DgIowGRO_ZO/" target="_blank" rel="noopener" data-id="the-idea-iron"><img src="/drills/img/the-idea-iron.jpg" width="360" height="640" alt="Screenshot from the video by Tyler Coonts" loading="lazy"></a>
+    <p class="t">With an iron</p>
+    <p class="by">Tyler Coonts</p>
+  </div>
+</div>
 
-<h2>Beginners</h2>
-<p>The basics. Start here.</p>
+<h2>Beginner</h2>
+<p class="sub">The basics. Start here.</p>
+<div class="grid">
+  <div class="tile" id="grip">
+    <a class="thumb" href="https://www.instagram.com/reel/DfIRgK-pWAN/" target="_blank" rel="noopener" data-id="grip"><img src="/drills/img/grip.jpg" width="360" height="640" alt="Screenshot from the video by Ferdinand Haag" loading="lazy"></a>
+    <p class="t">Golf grip made easy</p>
+    <p class="by">Ferdinand Haag</p>
+    <button type="button" class="more" data-open="dlg-grip">How to &rsaquo;</button>
+  </div>
+  <div class="tile" id="backswing-4-steps">
+    <a class="thumb" href="https://www.instagram.com/reel/DgUdm0sifc-/" target="_blank" rel="noopener" data-id="backswing-4-steps"><img src="/drills/img/backswing-4-steps.jpg" width="360" height="640" alt="Screenshot from the video by 허윤나" loading="lazy"></a>
+    <p class="t">Backswing in four steps</p>
+    <p class="by">허윤나</p>
+    <button type="button" class="more" data-open="dlg-backswing-4-steps">How to &rsaquo;</button>
+  </div>
+  <div class="tile" id="iron-sequence">
+    <a class="thumb" href="https://www.instagram.com/reel/Dd7lSbQyCwt/" target="_blank" rel="noopener" data-id="iron-sequence"><img src="/drills/img/iron-sequence.jpg" width="360" height="640" alt="Screenshot from the video by 강진혁" loading="lazy"></a>
+    <p class="t">The iron swing, position by position</p>
+    <p class="by">강진혁</p>
+    <button type="button" class="more" data-open="dlg-iron-sequence">How to &rsaquo;</button>
+  </div>
+  <div class="tile" id="step-drill">
+    <a class="thumb" href="https://www.instagram.com/reel/Ddcp-RfhaqX/" target="_blank" rel="noopener" data-id="step-drill"><img src="/drills/img/step-drill.jpg" width="360" height="640" alt="Screenshot from the video by Grant Lee" loading="lazy"></a>
+    <p class="t">Step drill</p>
+    <p class="by">Grant Lee</p>
+    <button type="button" class="more" data-open="dlg-step-drill">How to &rsaquo;</button>
+  </div>
+  <div class="tile" id="shift-turn">
+    <a class="thumb" href="https://www.instagram.com/reel/DgEB_OTxvwp/" target="_blank" rel="noopener" data-id="shift-turn"><img src="/drills/img/shift-turn.jpg" width="360" height="640" alt="Screenshot from the video by Grant Lee" loading="lazy"></a>
+    <p class="t">Shift, turn, shift, turn</p>
+    <p class="by">Grant Lee</p>
+    <button type="button" class="more" data-open="dlg-shift-turn">How to &rsaquo;</button>
+  </div>
+</div>
+<h4>My episodes</h4>
+<div class="grid">
+  <div class="ep"><b>Episode 1</b><span>Coming soon</span></div>
+  <div class="ep"><b>Episode 2</b><span>Coming soon</span></div>
+  <div class="ep"><b>Episode 3</b><span>Coming soon</span></div>
+  <div class="ep"><b>Episode 4</b><span>Coming soon</span></div>
+  <div class="ep"><b>Episode 5</b><span>Coming soon</span></div>
+</div>
 
-<article class="drill" id="grip">
+<h2>Intermediate</h2>
+<p class="sub">For when the basics are starting to stick.</p>
+<div class="grid">
+  <div class="tile" id="knee-slide">
+    <a class="thumb" href="https://www.instagram.com/reel/Dfa-p-apnoz/" target="_blank" rel="noopener" data-id="knee-slide"><img src="/drills/img/knee-slide.jpg" width="360" height="640" alt="Screenshot from the video by Kiran Mistry" loading="lazy"></a>
+    <p class="t">Stop the knee slide</p>
+    <p class="by">Kiran Mistry</p>
+    <button type="button" class="more" data-open="dlg-knee-slide">How to &rsaquo;</button>
+  </div>
+  <div class="tile" id="fake-turn">
+    <a class="thumb" href="https://www.instagram.com/reel/DfnqpSoM_ZM/" target="_blank" rel="noopener" data-id="fake-turn"><img src="/drills/img/fake-turn.jpg" width="360" height="640" alt="Screenshot from the video by Grant Lee" loading="lazy"></a>
+    <p class="t">Stop making a fake turn</p>
+    <p class="by">Grant Lee</p>
+    <button type="button" class="more" data-open="dlg-fake-turn">How to &rsaquo;</button>
+  </div>
+  <div class="tile" id="transition">
+    <a class="thumb" href="https://www.instagram.com/reel/DgJ6rUMi_oh/" target="_blank" rel="noopener" data-id="transition"><img src="/drills/img/transition.jpg" width="360" height="640" alt="Screenshot from the video by JeongWoo Lee" loading="lazy"></a>
+    <p class="t">The transition move</p>
+    <p class="by">JeongWoo Lee</p>
+    <button type="button" class="more" data-open="dlg-transition">How to &rsaquo;</button>
+  </div>
+  <div class="tile" id="backswing-checkpoints">
+    <a class="thumb" href="https://www.instagram.com/reel/DgBhj12Cmi3/" target="_blank" rel="noopener" data-id="backswing-checkpoints"><img src="/drills/img/backswing-checkpoints.jpg" width="360" height="640" alt="Screenshot from the video by Bailey Brimhall" loading="lazy"></a>
+    <p class="t">The backswing in checkpoints</p>
+    <p class="by">Bailey Brimhall</p>
+    <button type="button" class="more" data-open="dlg-backswing-checkpoints">How to &rsaquo;</button>
+  </div>
+  <div class="tile" id="over-the-top">
+    <a class="thumb" href="https://www.instagram.com/reel/DfCvcEFMJ8G/" target="_blank" rel="noopener" data-id="over-the-top"><img src="/drills/img/over-the-top.jpg" width="360" height="640" alt="Screenshot from the video by Grant Lee" loading="lazy"></a>
+    <p class="t">Fix your over the top swing in the takeaway</p>
+    <p class="by">Grant Lee</p>
+    <button type="button" class="more" data-open="dlg-over-the-top">How to &rsaquo;</button>
+  </div>
+</div>
+<h4>My episodes</h4>
+<div class="grid">
+  <div class="ep"><b>Episode 6</b><span>Coming soon</span></div>
+  <div class="ep"><b>Episode 7</b><span>Coming soon</span></div>
+  <div class="ep"><b>Episode 8</b><span>Coming soon</span></div>
+  <div class="ep"><b>Episode 9</b><span>Coming soon</span></div>
+  <div class="ep"><b>Episode 10</b><span>Coming soon</span></div>
+</div>
+
+<h2>Advanced</h2>
+<p class="sub">Not for me yet. For when the basics are there.</p>
+<div class="grid">
+  <div class="tile" id="open-stance-draw">
+    <a class="thumb" href="https://www.instagram.com/reel/De037trIkvy/" target="_blank" rel="noopener" data-id="open-stance-draw"><img src="/drills/img/open-stance-draw.jpg" width="360" height="640" alt="Screenshot from the video by Barry Taylor" loading="lazy"></a>
+    <p class="t">Open stance draw</p>
+    <p class="by">Barry Taylor</p>
+    <button type="button" class="more" data-open="dlg-open-stance-draw">How to &rsaquo;</button>
+  </div>
+</div>
+<h4>My episodes</h4>
+<div class="grid">
+  <div class="ep"><b>Episode 11</b><span>Coming soon</span></div>
+</div>
+
+<h2>Want more like this?</h2>
+<div class="text">
+<p>Join the group to see how it went on the range, or get on the list for the member codes.</p>
+<a class="cta" href="https://www.facebook.com/groups/Golf.nothing.more">Join the group on Facebook</a>
+<a class="cta alt" href="/join/">Get the member codes</a>
+<p class="fine" style="margin-top:1.6rem">The drills and videos belong to the golfers who made them. Go follow them.</p>
+</div>
+
+<footer>
+  <p><a href="https://golfnothingmore.com/">golfnothingmore.com</a> &middot; <a href="/privacy.html">Privacy</a></p>
+</footer>
+
+</div>
+
+<dialog id="dlg-grip">
+  <button type="button" class="x" aria-label="Close">&times;</button>
   <p class="tag">Grip</p>
   <h3>Golf grip made easy</h3>
-  <p class="by">From Ferdinand Haag, <a href="https://www.instagram.com/ferdinandhaag/" rel="noopener" target="_blank">@ferdinandhaag</a></p>
+  <p class="by">Ferdinand Haag, <a href="https://www.instagram.com/ferdinandhaag/" rel="noopener" target="_blank">@ferdinandhaag</a></p>
   <p class="k">What it trains</p>
-  <p>A proper, neutral grip, with the do's and don'ts. Without a good grip you start off on the wrong foot.</p>
+  <p>A proper, neutral grip, with the do&#x27;s and don&#x27;ts. Without a good grip you start off on the wrong foot.</p>
   <p class="k">Key point</p>
-  <p>Don't place the grip in the palm of your hand.</p>
-  <!-- HOW-TO: steps still to add -->
-  <a class="thumb" href="https://www.instagram.com/reel/DfIRgK-pWAN/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/drills/img/grip.jpg" width="360" height="640" alt="Screenshot from the video by Ferdinand Haag" loading="lazy"></a>
-  <a class="watch" href="https://www.instagram.com/reel/DfIRgK-pWAN/" target="_blank" rel="noopener">Watch the video on Instagram &#8599;</a>
-</article>
-
-<h2>No ball</h2>
-<p>Drills you can do at home, without hitting a ball.</p>
-
-<article class="drill" id="step-drill">
-  <p class="tag">Weight shift</p>
-  <h3>Step drill</h3>
-  <p class="by">From Grant Lee, <a href="https://www.instagram.com/grantleegolf/" rel="noopener" target="_blank">@grantleegolf</a></p>
-  <p class="k">What it trains</p>
-  <p>Starting the downswing with your lower body, so your arms don't throw the club at the ball from the top.</p>
+  <p>Don&#x27;t place the grip in the palm of your hand.</p>
   <p class="k">How to do it</p>
-  <ol>
-    <li>Take your stance with your feet close together.</li>
-    <li>Swing back. As you reach the top, step your lead foot toward the target.</li>
-    <li>Let that step start the downswing. Pressure moves to the lead side first, then your body turns and the arms follow.</li>
-  </ol>
-  <a class="thumb" href="https://www.instagram.com/reel/Ddcp-RfhaqX/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/drills/img/step-drill.jpg" width="360" height="640" alt="Screenshot from the video by Grant Lee" loading="lazy"></a>
-  <a class="watch" href="https://www.instagram.com/reel/Ddcp-RfhaqX/" target="_blank" rel="noopener">Watch the video on Instagram &#8599;</a>
-</article>
-
-<article class="drill" id="backswing-4-steps">
-  <p class="tag">Backswing &middot; Driver</p>
+  <p>Watch the video for how to do it.</p>
+  <a class="cta" href="https://www.instagram.com/reel/DfIRgK-pWAN/" target="_blank" rel="noopener" data-id="grip">Watch on Instagram &#8599;</a>
+</dialog>
+<dialog id="dlg-backswing-4-steps">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <p class="tag">Backswing · Driver</p>
   <h3>Backswing in four steps</h3>
-  <p class="by">From 허윤나, <a href="https://www.instagram.com/yoon_na98/" rel="noopener" target="_blank">@yoon_na98</a></p>
+  <p class="by">허윤나, <a href="https://www.instagram.com/yoon_na98/" rel="noopener" target="_blank">@yoon_na98</a></p>
   <p class="k">What it trains</p>
   <p>A full turn in the backswing. You build the top position piece by piece, so you feel where everything should be.</p>
   <p class="k">How to do it</p>
@@ -129,36 +244,13 @@ footer a{color:var(--mark)}
     <li>Bend into your address posture from there.</li>
     <li>Lift your hands up to the top of your backswing.</li>
   </ol>
-  <a class="thumb" href="https://www.instagram.com/reel/DgUdm0sifc-/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/drills/img/backswing-4-steps.jpg" width="360" height="640" alt="Screenshot from the video by 허윤나" loading="lazy"></a>
-  <a class="watch" href="https://www.instagram.com/reel/DgUdm0sifc-/" target="_blank" rel="noopener">Watch the video on Instagram &#8599;</a>
-</article>
-
-<article class="drill" id="fake-turn">
-  <p class="tag">Rotation</p>
-  <h3>Stop making a fake turn</h3>
-  <p class="by">From Grant Lee, <a href="https://www.instagram.com/grantleegolf/" rel="noopener" target="_blank">@grantleegolf</a></p>
-  <p class="k">What it trains</p>
-  <p>A real turn of your body instead of a fake one. Not enough rotation is behind a lot of different swing problems.</p>
-  <!-- HOW-TO: steps still to add -->
-  <a class="thumb" href="https://www.instagram.com/reel/DfnqpSoM_ZM/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/drills/img/fake-turn.jpg" width="360" height="640" alt="Screenshot from the video by Grant Lee" loading="lazy"></a>
-  <a class="watch" href="https://www.instagram.com/reel/DfnqpSoM_ZM/" target="_blank" rel="noopener">Watch the video on Instagram &#8599;</a>
-</article>
-
-<article class="drill" id="transition">
-  <p class="tag">Transition</p>
-  <h3>The transition move</h3>
-  <p class="by">From JeongWoo Lee, <a href="https://www.instagram.com/jwl726/" rel="noopener" target="_blank">@jwl726</a></p>
-  <p class="k">What it trains</p>
-  <p>The change of direction from backswing to downswing.</p>
-  <!-- HOW-TO: steps still to add -->
-  <a class="thumb" href="https://www.instagram.com/reel/DgJ6rUMi_oh/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/drills/img/transition.jpg" width="360" height="640" alt="Screenshot from the video by JeongWoo Lee" loading="lazy"></a>
-  <a class="watch" href="https://www.instagram.com/reel/DgJ6rUMi_oh/" target="_blank" rel="noopener">Watch the video on Instagram &#8599;</a>
-</article>
-
-<article class="drill" id="iron-sequence">
-  <p class="tag">Full swing &middot; Iron</p>
+  <a class="cta" href="https://www.instagram.com/reel/DgUdm0sifc-/" target="_blank" rel="noopener" data-id="backswing-4-steps">Watch on Instagram &#8599;</a>
+</dialog>
+<dialog id="dlg-iron-sequence">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <p class="tag">Full swing · Iron</p>
   <h3>The iron swing, position by position</h3>
-  <p class="by">From 강진혁, <a href="https://www.instagram.com/jinhyeok_golf/" rel="noopener" target="_blank">@jinhyeok_golf</a></p>
+  <p class="by">강진혁, <a href="https://www.instagram.com/jinhyeok_golf/" rel="noopener" target="_blank">@jinhyeok_golf</a></p>
   <p class="k">What it trains</p>
   <p>The order of the swing. He goes through it slowly, one position at a time, starting with the take away, and names each one on screen.</p>
   <p class="k">How to do it</p>
@@ -167,25 +259,28 @@ footer a{color:var(--mark)}
     <li>Copy each position as he shows it, slowly.</li>
     <li>His own advice: watch it ten times and follow along.</li>
   </ol>
-  <a class="thumb" href="https://www.instagram.com/reel/Dd7lSbQyCwt/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/drills/img/iron-sequence.jpg" width="360" height="640" alt="Screenshot from the video by 강진혁" loading="lazy"></a>
-  <a class="watch" href="https://www.instagram.com/reel/Dd7lSbQyCwt/" target="_blank" rel="noopener">Watch the video on Instagram &#8599;</a>
-</article>
-
-<article class="drill" id="knee-slide">
-  <p class="tag">Backswing &middot; Lower body</p>
-  <h3>Stop the knee slide</h3>
-  <p class="by">From Kiran Mistry, <a href="https://www.instagram.com/thegolfathletex/" rel="noopener" target="_blank">@thegolfathletex</a></p>
+  <a class="cta" href="https://www.instagram.com/reel/Dd7lSbQyCwt/" target="_blank" rel="noopener" data-id="iron-sequence">Watch on Instagram &#8599;</a>
+</dialog>
+<dialog id="dlg-step-drill">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <p class="tag">Weight shift</p>
+  <h3>Step drill</h3>
+  <p class="by">Grant Lee, <a href="https://www.instagram.com/grantleegolf/" rel="noopener" target="_blank">@grantleegolf</a></p>
   <p class="k">What it trains</p>
-  <p>Keeping your legs and hips stable while you turn back. If your knee slides away in the backswing, you lose the resistance that gives you power. A bigger turn doesn't help if the base gives way.</p>
-  <!-- HOW-TO: steps still to add -->
-  <a class="thumb" href="https://www.instagram.com/reel/Dfa-p-apnoz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/drills/img/knee-slide.jpg" width="360" height="640" alt="Screenshot from the video by Kiran Mistry" loading="lazy"></a>
-  <a class="watch" href="https://www.instagram.com/reel/Dfa-p-apnoz/" target="_blank" rel="noopener">Watch the video on Instagram &#8599;</a>
-</article>
-
-<article class="drill" id="shift-turn">
+  <p>Starting the downswing with your lower body, so your arms don&#x27;t throw the club at the ball from the top.</p>
+  <p class="k">How to do it</p>
+  <ol>
+    <li>Take your stance with your feet close together.</li>
+    <li>Swing back. As you reach the top, step your lead foot toward the target.</li>
+    <li>Let that step start the downswing. Pressure moves to the lead side first, then your body turns and the arms follow.</li>
+  </ol>
+  <a class="cta" href="https://www.instagram.com/reel/Ddcp-RfhaqX/" target="_blank" rel="noopener" data-id="step-drill">Watch on Instagram &#8599;</a>
+</dialog>
+<dialog id="dlg-shift-turn">
+  <button type="button" class="x" aria-label="Close">&times;</button>
   <p class="tag">Sequence</p>
   <h3>Shift, turn, shift, turn</h3>
-  <p class="by">From Grant Lee, <a href="https://www.instagram.com/grantleegolf/" rel="noopener" target="_blank">@grantleegolf</a></p>
+  <p class="by">Grant Lee, <a href="https://www.instagram.com/grantleegolf/" rel="noopener" target="_blank">@grantleegolf</a></p>
   <p class="k">What it trains</p>
   <p>Moving your weight and turning your body in the right order. Get that order right and a lot of other things in your swing start to fall into place.</p>
   <p class="k">How to do it</p>
@@ -194,70 +289,98 @@ footer a{color:var(--mark)}
     <li>Backswing: shift your weight to your trail side, then turn.</li>
     <li>Downswing: shift your weight to your lead side, then turn through.</li>
   </ol>
-  <a class="thumb" href="https://www.instagram.com/reel/DgEB_OTxvwp/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/drills/img/shift-turn.jpg" width="360" height="640" alt="Screenshot from the video by Grant Lee" loading="lazy"></a>
-  <a class="watch" href="https://www.instagram.com/reel/DgEB_OTxvwp/" target="_blank" rel="noopener">Watch the video on Instagram &#8599;</a>
-</article>
-
-<article class="drill" id="backswing-checkpoints">
-  <p class="tag">Backswing &middot; Checkpoints</p>
+  <a class="cta" href="https://www.instagram.com/reel/DgEB_OTxvwp/" target="_blank" rel="noopener" data-id="shift-turn">Watch on Instagram &#8599;</a>
+</dialog>
+<dialog id="dlg-knee-slide">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <p class="tag">Backswing · Lower body</p>
+  <h3>Stop the knee slide</h3>
+  <p class="by">Kiran Mistry, <a href="https://www.instagram.com/thegolfathletex/" rel="noopener" target="_blank">@thegolfathletex</a></p>
+  <p class="k">What it trains</p>
+  <p>Keeping your legs and hips stable while you turn back. If your knee slides away in the backswing, you lose the resistance that gives you power. A bigger turn doesn&#x27;t help if the base gives way.</p>
+  <p class="k">How to do it</p>
+  <p>Watch the video for how to do it.</p>
+  <a class="cta" href="https://www.instagram.com/reel/Dfa-p-apnoz/" target="_blank" rel="noopener" data-id="knee-slide">Watch on Instagram &#8599;</a>
+</dialog>
+<dialog id="dlg-fake-turn">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <p class="tag">Rotation</p>
+  <h3>Stop making a fake turn</h3>
+  <p class="by">Grant Lee, <a href="https://www.instagram.com/grantleegolf/" rel="noopener" target="_blank">@grantleegolf</a></p>
+  <p class="k">What it trains</p>
+  <p>A real turn of your body instead of a fake one. Not enough rotation is behind a lot of different swing problems.</p>
+  <p class="k">How to do it</p>
+  <p>Watch the video for how to do it.</p>
+  <a class="cta" href="https://www.instagram.com/reel/DfnqpSoM_ZM/" target="_blank" rel="noopener" data-id="fake-turn">Watch on Instagram &#8599;</a>
+</dialog>
+<dialog id="dlg-transition">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <p class="tag">Transition</p>
+  <h3>The transition move</h3>
+  <p class="by">JeongWoo Lee, <a href="https://www.instagram.com/jwl726/" rel="noopener" target="_blank">@jwl726</a></p>
+  <p class="k">What it trains</p>
+  <p>The change of direction from backswing to downswing.</p>
+  <p class="k">How to do it</p>
+  <p>Watch the video for how to do it.</p>
+  <a class="cta" href="https://www.instagram.com/reel/DgJ6rUMi_oh/" target="_blank" rel="noopener" data-id="transition">Watch on Instagram &#8599;</a>
+</dialog>
+<dialog id="dlg-backswing-checkpoints">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <p class="tag">Backswing · Checkpoints</p>
   <h3>The backswing in checkpoints</h3>
-  <p class="by">From Bailey Brimhall, <a href="https://www.instagram.com/deserteaglegolf/" rel="noopener" target="_blank">@deserteaglegolf</a></p>
+  <p class="by">Bailey Brimhall, <a href="https://www.instagram.com/deserteaglegolf/" rel="noopener" target="_blank">@deserteaglegolf</a></p>
   <p class="k">What it trains</p>
-  <p>Good feels for the backswing. He splits it into numbered checkpoints, like "shaft parallel to target", that you can stop at and check.</p>
-  <!-- HOW-TO: checkpoints still to add -->
-  <a class="thumb" href="https://www.instagram.com/reel/DgBhj12Cmi3/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/drills/img/backswing-checkpoints.jpg" width="360" height="640" alt="Screenshot from the video by Bailey Brimhall" loading="lazy"></a>
-  <a class="watch" href="https://www.instagram.com/reel/DgBhj12Cmi3/" target="_blank" rel="noopener">Watch the video on Instagram &#8599;</a>
-</article>
-
-<article class="drill" id="over-the-top">
-  <p class="tag">Takeaway &middot; Over the top</p>
+  <p>Good feels for the backswing. He splits it into numbered checkpoints, like &quot;shaft parallel to target&quot;, that you can stop at and check.</p>
+  <p class="k">How to do it</p>
+  <p>Watch the video for how to do it.</p>
+  <a class="cta" href="https://www.instagram.com/reel/DgBhj12Cmi3/" target="_blank" rel="noopener" data-id="backswing-checkpoints">Watch on Instagram &#8599;</a>
+</dialog>
+<dialog id="dlg-over-the-top">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <p class="tag">Takeaway · Over the top</p>
   <h3>Fix your over the top swing in the takeaway</h3>
-  <p class="by">From Grant Lee, <a href="https://www.instagram.com/grantleegolf/" rel="noopener" target="_blank">@grantleegolf</a></p>
+  <p class="by">Grant Lee, <a href="https://www.instagram.com/grantleegolf/" rel="noopener" target="_blank">@grantleegolf</a></p>
   <p class="k">What it trains</p>
-  <p>A better takeaway. If you take the club too far inside early on, it's hard to get it in a good spot at the top, and you end up coming over the top on the way down.</p>
+  <p>A better takeaway. If you take the club too far inside early on, it&#x27;s hard to get it in a good spot at the top, and you end up coming over the top on the way down.</p>
   <p class="k">How to do it</p>
   <ol>
     <li>Start your backswing slowly, without a ball.</li>
     <li>In the first part, feel like the clubhead stays outside your hands.</li>
     <li>Swing to the top from there and back down. The idea is that the club can drop in from a better position instead of coming over the top.</li>
   </ol>
-  <a class="thumb" href="https://www.instagram.com/reel/DfCvcEFMJ8G/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/drills/img/over-the-top.jpg" width="360" height="640" alt="Screenshot from the video by Grant Lee" loading="lazy"></a>
-  <a class="watch" href="https://www.instagram.com/reel/DfCvcEFMJ8G/" target="_blank" rel="noopener">Watch the video on Instagram &#8599;</a>
-</article>
-
-<h2>Advanced</h2>
-<p>Not for me yet. For when the basics are there.</p>
-
-<article class="drill" id="open-stance-draw">
+  <a class="cta" href="https://www.instagram.com/reel/DfCvcEFMJ8G/" target="_blank" rel="noopener" data-id="over-the-top">Watch on Instagram &#8599;</a>
+</dialog>
+<dialog id="dlg-open-stance-draw">
+  <button type="button" class="x" aria-label="Close">&times;</button>
   <p class="tag">Shot shaping</p>
   <h3>Open stance draw</h3>
-  <p class="by">From Barry Taylor, <a href="https://www.instagram.com/barrytaylor.pga/" rel="noopener" target="_blank">@barrytaylor.pga</a></p>
+  <p class="by">Barry Taylor, <a href="https://www.instagram.com/barrytaylor.pga/" rel="noopener" target="_blank">@barrytaylor.pga</a></p>
   <p class="k">What it trains</p>
   <p>Hitting a draw while standing open to the target.</p>
-  <!-- HOW-TO: steps still to add -->
-  <a class="thumb" href="https://www.instagram.com/reel/De037trIkvy/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/drills/img/open-stance-draw.jpg" width="360" height="640" alt="Screenshot from the video by Barry Taylor" loading="lazy"></a>
-  <a class="watch" href="https://www.instagram.com/reel/De037trIkvy/" target="_blank" rel="noopener">Watch the video on Instagram &#8599;</a>
-</article>
+  <p class="k">How to do it</p>
+  <p>Watch the video for how to do it.</p>
+  <a class="cta" href="https://www.instagram.com/reel/De037trIkvy/" target="_blank" rel="noopener" data-id="open-stance-draw">Watch on Instagram &#8599;</a>
+</dialog>
 
-<h2>Want more like this?</h2>
-<p>Join the group to see how it went on the range, or get on the list for the member codes.</p>
-<a class="cta" href="https://www.facebook.com/groups/Golf.nothing.more">Join the group on Facebook</a>
-<a class="cta alt" href="/join/">Get the member codes</a>
-
-<p class="fine" style="margin-top:1.6rem">The drills and videos belong to the golfers who made them. Go follow them.</p>
-
-<footer>
-  <p><a href="https://golfnothingmore.com/">golfnothingmore.com</a> &middot; <a href="/privacy.html">Privacy</a></p>
-</footer>
-
-</div>
 <script>
-document.querySelectorAll('.watch').forEach(function(a){
-  a.addEventListener('click', function(){
-    var id = a.getAttribute('data-id') || (a.closest('.drill') || {}).id || '';
-    try { plausible('Drill video opened', { props: { drill: id } }); } catch(e){}
+(function(){
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var d = document.getElementById(b.getAttribute('data-open'));
+      if (d && d.showModal) { d.showModal(); } else if (d) { d.setAttribute('open',''); }
+      try { plausible('Drill how-to opened', { props: { drill: b.getAttribute('data-open').slice(4), lang: 'en' } }); } catch(e){}
+    });
   });
-});
+  document.querySelectorAll('dialog').forEach(function(d){
+    d.querySelector('.x').addEventListener('click', function(){ d.close ? d.close() : d.removeAttribute('open'); });
+    d.addEventListener('click', function(ev){ if (ev.target === d && d.close) d.close(); });
+  });
+  document.querySelectorAll('a[data-id]').forEach(function(a){
+    a.addEventListener('click', function(){
+      try { plausible('Drill video opened', { props: { drill: a.getAttribute('data-id'), lang: 'en' } }); } catch(e){}
+    });
+  });
+})();
 </script>
 </body>
 </html>
