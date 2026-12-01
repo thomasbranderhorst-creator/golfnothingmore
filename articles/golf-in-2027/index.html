@@ -112,6 +112,13 @@ h2{scroll-margin-top:70px}
 .src-h{font-size:1rem!important}
 .sources{font-size:.88rem;color:var(--dim)}
 .fine-note{font-size:.85rem;color:var(--dim)}
+.gallery{display:grid;gap:8px;margin:0 0 1.6rem}
+.gallery.g2{grid-template-columns:1fr 1fr}
+.gallery.g3{grid-template-columns:1fr 1fr 1fr}
+.gallery img{display:block;width:100%;height:210px;object-fit:cover;border-radius:14px;border:0}
+.gallery.wide img{height:auto;aspect-ratio:16/8}
+@media (max-width:560px){.gallery.g3{grid-template-columns:1fr 1fr}.gallery.g3 img:first-child{grid-column:1/-1}.gallery img{height:160px}}
+.gallery figcaption,.gcap{grid-column:1/-1;font-size:.82rem;color:var(--dim);margin-top:.1rem}
 </style>
 </head>
 <body>
@@ -250,6 +257,10 @@ n.querySelectorAll('.links a').forEach(function(a){
 <h2 id="calendar"><span class="num">3</span>A calendar with five big weeks</h2>
 
 <p>The 2027 calendar is unusually strong. Two of the most famous courses in the world host majors back to back, a new venue gets a men's major, and the Ryder Cup turns 100.</p>
+<figure class="gallery wide">
+  <img src="https://images.pexels.com/photos/35454862/pexels-photo-35454862.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="A packed grandstand behind a green at a golf tournament, with hills in the background." loading="lazy" style="object-position:center">
+  <figcaption>Big weeks mean full grandstands. Photo: Pexels.</figcaption>
+</figure>
 
 <ol class="cal">
   <li>
@@ -281,6 +292,11 @@ n.querySelectorAll('.links a').forEach(function(a){
 <h2 id="entertainment"><span class="num">4</span>Golf as something you watch for fun</h2>
 
 <p>Ten years ago, watching golf meant four hours of Sunday television. Now a lot of it happens in short videos, simulator leagues and creator matches.</p>
+<figure class="gallery g2">
+  <img src="https://images.pexels.com/photos/6726514/pexels-photo-6726514.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="A golfer on a practice tee surrounded by a film crew with cameras on tripods." loading="lazy" style="object-position:center">
+  <img src="https://images.pexels.com/photos/31212256/pexels-photo-31212256.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="An indoor golf simulator bay with a large screen showing a fairway and a golf bag in the corner." loading="lazy" style="object-position:center">
+  <figcaption>Golf as content: filmed, streamed and played indoors. Photos: Pexels.</figcaption>
+</figure>
 
 <div class="duo">
   <div class="box">
@@ -310,6 +326,12 @@ n.querySelectorAll('.links a').forEach(function(a){
 <h2 id="newcomers"><span class="num">5</span>Who the new golfers are</h2>
 
 <p>The growth isn't only more of the same people. The NGF numbers show the game getting wider.</p>
+<figure class="gallery g3">
+  <img src="https://images.pexels.com/photos/32602352/pexels-photo-32602352.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="A young woman in a navy golf dress finishing her swing on a practice green." loading="lazy" style="object-position:center 30%">
+  <img src="https://images.pexels.com/photos/9207391/pexels-photo-9207391.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="A man and a woman with golf clubs on a fairway, the woman in a white cap." loading="lazy" style="object-position:center">
+  <img src="https://images.pexels.com/photos/13700580/pexels-photo-13700580.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Two friends walking off a tee on a sunny course." loading="lazy" style="object-position:center">
+  <figcaption>Younger, more women, more friends playing together. Photos: Pexels.</figcaption>
+</figure>
 
 <div class="stats">
   <div class="stat"><b>8.1M</b><span>women and girls played on a course in 2025. An all-time high.</span></div>
