@@ -46,6 +46,7 @@ h4{font-family:var(--display);font-weight:600;font-size:.75rem;letter-spacing:.1
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media (max-width:30rem){.grid{gap:8px}}
 .tile{min-width:0}
+.tile.ep{align-self:start}
 .thumb{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:var(--panel)}
 .thumb img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
 .tile .t{font-family:var(--display);font-weight:700;font-size:.92rem;line-height:1.25;margin:.5rem 0 .1rem}
@@ -54,7 +55,7 @@ h4{font-family:var(--display);font-weight:600;font-size:.75rem;letter-spacing:.1
 @media (max-width:30rem){.tile .t{font-size:.8rem}.tile .by{font-size:.7rem}}
 .ep{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:9/16;border:2px dashed var(--ink);
 border-radius:10px;font-family:var(--display);font-weight:700;text-align:center;padding:.5rem}
-.ep b{font-size:1rem}.ep span{font-weight:500;font-size:.75rem;color:var(--dim);margin-top:.2rem}
+.ep b{font-size:1rem}.ep span+span{margin-top:.6rem}.ep span{font-weight:500;font-size:.75rem;color:var(--dim);margin-top:.2rem}
 a.ep{color:var(--fg);text-decoration:none}
 dialog{border:1px solid var(--rule);border-radius:14px;background:var(--panel);color:var(--fg);padding:1.2rem 1.2rem 1.3rem;
 max-width:30rem;width:calc(100% - 32px)}
@@ -148,14 +149,7 @@ footer a{color:var(--mark)}
     <p class="by">Grant Lee</p>
     <button type="button" class="more" data-open="dlg-shift-turn">How to &rsaquo;</button>
   </div>
-</div>
-<h4>Our episodes</h4>
-<div class="grid">
-  <div class="ep"><b>Episode 1</b><span>Coming soon</span></div>
-  <div class="ep"><b>Episode 2</b><span>Coming soon</span></div>
-  <div class="ep"><b>Episode 3</b><span>Coming soon</span></div>
-  <div class="ep"><b>Episode 4</b><span>Coming soon</span></div>
-  <div class="ep"><b>Episode 5</b><span>Coming soon</span></div>
+  <div class="tile ep"><b>Episode 1</b><span>Step drill + Shift, turn, shift, turn</span><span>Coming soon</span></div>
 </div>
 
 <h2>Intermediate</h2>
@@ -192,14 +186,6 @@ footer a{color:var(--mark)}
     <button type="button" class="more" data-open="dlg-over-the-top">How to &rsaquo;</button>
   </div>
 </div>
-<h4>Our episodes</h4>
-<div class="grid">
-  <div class="ep"><b>Episode 6</b><span>Coming soon</span></div>
-  <div class="ep"><b>Episode 7</b><span>Coming soon</span></div>
-  <div class="ep"><b>Episode 8</b><span>Coming soon</span></div>
-  <div class="ep"><b>Episode 9</b><span>Coming soon</span></div>
-  <div class="ep"><b>Episode 10</b><span>Coming soon</span></div>
-</div>
 
 <h2>Advanced</h2>
 <p class="sub">Not for us yet. For when the basics are there.</p>
@@ -210,10 +196,6 @@ footer a{color:var(--mark)}
     <p class="by">Barry Taylor</p>
     <button type="button" class="more" data-open="dlg-open-stance-draw">How to &rsaquo;</button>
   </div>
-</div>
-<h4>Our episodes</h4>
-<div class="grid">
-  <div class="ep"><b>Episode 11</b><span>Coming soon</span></div>
 </div>
 
 <div class="signup" id="newsletter">
