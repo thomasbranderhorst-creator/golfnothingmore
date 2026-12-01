@@ -70,6 +70,16 @@ dialog .x{position:absolute;top:.6rem;right:.8rem;background:none;border:0;font-
 padding:.9rem 1.4rem;background:var(--mark);color:var(--paper);text-decoration:none;margin-top:.8rem}
 .cta.alt{background:transparent;color:var(--mark);border:1px solid var(--mark)}
 .fine{font-size:.85rem;color:var(--dim)}
+.signup{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--mark);padding:1.3rem 1.35rem;margin:3rem 0 0;max-width:34rem}
+.signup h3{font-family:var(--display);font-size:1.15rem;font-weight:700;margin:0 0 .4rem}
+.signup p{margin:0 0 1rem;font-size:.97rem;color:var(--dim)}
+.signup form{display:flex;gap:.6rem;flex-wrap:wrap}
+.signup input[type=email]{flex:1 1 15rem;min-width:0;font:inherit;font-size:1rem;padding:.7rem .8rem;background:var(--bg);color:var(--fg);border:1px solid var(--rule)}
+.signup button{font-family:var(--display);font-weight:700;font-size:.95rem;padding:.7rem 1.1rem;background:var(--mark);color:var(--bg);border:0;cursor:pointer}
+.signup button:disabled{opacity:.6;cursor:default}
+.signup .fine{margin:.7rem 0 0;font-size:.82rem}
+.signup .confirm{margin:.8rem 0 0;font-size:.95rem;color:var(--mark)}
+.signup .confirm.is-error{color:var(--accent)}
 footer{margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1rem;font-size:.85rem;color:var(--dim);text-align:center}
 footer a{color:var(--mark)}
 </style>
@@ -201,6 +211,23 @@ footer a{color:var(--mark)}
 <h4>Onze afleveringen</h4>
 <div class="grid">
   <div class="ep"><b>Aflevering 11</b><span>Binnenkort</span></div>
+</div>
+
+<div class="signup" id="newsletter">
+  <h3>Ontvang onze nieuwsbrief</h3>
+  <p>Eén keer per maand, van Thomas en Chris. Plus meteen de ledencodes die golfmerken ons geven en die je nergens anders krijgt.</p>
+  <form id="suform" action="https://assets.mailerlite.com/jsonp/2623605/forms/198071517381133550/subscribe" method="post" novalidate>
+    <label for="suemail" style="position:absolute;left:-9999px;">E-mailadres</label>
+    <input type="email" id="suemail" name="fields[email]" placeholder="you@example.com" autocomplete="email" required>
+    <input type="hidden" name="ml-submit" value="1">
+    <input type="hidden" name="anticsrf" value="true">
+    <input type="hidden" name="fields[signup_source]" value="drills-nl">
+    <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;overflow:hidden;">
+      <input type="text" id="suhp" name="gnm_hp" tabindex="-1" autocomplete="off">
+    </div>
+    <button type="submit" id="subtn">Schrijf me in</button>
+  </form>
+  <p class="fine">Aan sommige aanbiedingen verdienen we een commissie. Je kunt je altijd uitschrijven.</p>
 </div>
 
 <h2>Samen golfen?</h2>
@@ -375,6 +402,24 @@ footer a{color:var(--mark)}
     d.querySelector('.x').addEventListener('click', function(){ d.close ? d.close() : d.removeAttribute('open'); });
     d.addEventListener('click', function(ev){ if (ev.target === d && d.close) d.close(); });
   });
+  var form=document.getElementById('suform');
+  if (form && window.fetch) {
+    var input=document.getElementById('suemail'), btn=document.getElementById('subtn'), label=btn.textContent, ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function say(txt,bad){ var o=form.parentNode.querySelector('.confirm'); if(o) o.parentNode.removeChild(o);
+      var p=document.createElement('p'); p.className='confirm'+(bad?' is-error':''); p.setAttribute('role','status'); p.textContent=txt; form.parentNode.appendChild(p); }
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      if (document.getElementById('suhp').value) { form.style.display='none'; say("Bijna klaar. Kijk in je inbox en klik op de bevestigingslink."); return; }
+      if (!ok.test(input.value.trim())) { say("Dat adres lijkt niet te kloppen. Probeer het nog eens.", true); input.focus(); return; }
+      btn.disabled=true; btn.textContent="Bezig\u2026";
+      fetch(form.action,{method:'POST',body:new FormData(form)})
+        .then(function(r){ return r.json().catch(function(){return null;}); })
+        .then(function(){ form.style.display='none'; say("Bijna klaar. Kijk in je inbox en klik op de bevestigingslink.");
+          try { plausible('Newsletter signup', { props: { source: 'drills', lang: 'nl' } }); } catch(e){} })
+        .catch(function(){ say("Er ging bij ons iets mis. Probeer het over een minuut opnieuw, of mail naar hello@golfnothingmore.com.", true); })
+        .then(function(){ btn.disabled=false; btn.textContent=label; });
+    });
+  }
   document.querySelectorAll('a[data-id]').forEach(function(a){
     a.addEventListener('click', function(){
       try { plausible('Drill video opened', { props: { drill: a.getAttribute('data-id'), lang: 'nl' } }); } catch(e){}
