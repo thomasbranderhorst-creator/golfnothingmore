@@ -100,6 +100,9 @@ footer a{color:var(--mark)}
 <p>Zijn drie regels om iets te veranderen: doe het langzaam, heel langzaam. Overdrijf, meer dan je denkt dat nodig is. En film alles.</p>
 <p>Zo gebruiken we de oefeningen op deze pagina.</p>
 </div>
+
+<h2 id="episode-1">Aflevering 1</h2>
+<p class="sub">Vier video&#x27;s die op hetzelfde neerkomen. Dit testen we als eerste.</p>
 <div class="grid">
   <div class="tile">
     <a class="thumb" href="https://www.instagram.com/reel/Dc6K1rKMtJd/" target="_blank" rel="noopener" data-id="the-idea-driver"><img src="/drills/img/the-idea-driver.jpg" width="360" height="640" alt="Screenshot uit de video van Tyler Coonts" loading="lazy"></a>
@@ -111,9 +114,19 @@ footer a{color:var(--mark)}
     <p class="t">Met een ijzer</p>
     <p class="by">Tyler Coonts</p>
   </div>
-  <div class="tile">
-    <div class="ep"><b>Onze video</b><span>Binnenkort</span></div>
+  <div class="tile" id="transition">
+    <a class="thumb" href="https://www.instagram.com/reel/DgJ6rUMi_oh/" target="_blank" rel="noopener" data-id="transition"><img src="/drills/img/transition.jpg" width="360" height="640" alt="Screenshot uit de video van JeongWoo Lee" loading="lazy"></a>
+    <p class="t">De transitie</p>
+    <p class="by">JeongWoo Lee</p>
+    <button type="button" class="more" data-open="dlg-transition">Hoe het werkt &rsaquo;</button>
   </div>
+  <div class="tile" id="over-the-top">
+    <a class="thumb" href="https://www.instagram.com/reel/DfCvcEFMJ8G/" target="_blank" rel="noopener" data-id="over-the-top"><img src="/drills/img/over-the-top.jpg" width="360" height="640" alt="Screenshot uit de video van Grant Lee" loading="lazy"></a>
+    <p class="t">Los je over the top swing op in de takeaway</p>
+    <p class="by">Grant Lee</p>
+    <button type="button" class="more" data-open="dlg-over-the-top">Hoe het werkt &rsaquo;</button>
+  </div>
+  <div class="tile ep"><b>Onze video</b><span>Binnenkort</span></div>
 </div>
 
 <h2>Beginner</h2>
@@ -149,7 +162,6 @@ footer a{color:var(--mark)}
     <p class="by">Grant Lee</p>
     <button type="button" class="more" data-open="dlg-shift-turn">Hoe het werkt &rsaquo;</button>
   </div>
-  <div class="tile ep"><b>Aflevering 1</b><span>Step drill + Shift, turn, shift, turn</span><span>Binnenkort</span></div>
 </div>
 
 <h2>Gemiddeld</h2>
@@ -167,23 +179,11 @@ footer a{color:var(--mark)}
     <p class="by">Grant Lee</p>
     <button type="button" class="more" data-open="dlg-fake-turn">Hoe het werkt &rsaquo;</button>
   </div>
-  <div class="tile" id="transition">
-    <a class="thumb" href="https://www.instagram.com/reel/DgJ6rUMi_oh/" target="_blank" rel="noopener" data-id="transition"><img src="/drills/img/transition.jpg" width="360" height="640" alt="Screenshot uit de video van JeongWoo Lee" loading="lazy"></a>
-    <p class="t">De transitie</p>
-    <p class="by">JeongWoo Lee</p>
-    <button type="button" class="more" data-open="dlg-transition">Hoe het werkt &rsaquo;</button>
-  </div>
   <div class="tile" id="backswing-checkpoints">
     <a class="thumb" href="https://www.instagram.com/reel/DgBhj12Cmi3/" target="_blank" rel="noopener" data-id="backswing-checkpoints"><img src="/drills/img/backswing-checkpoints.jpg" width="360" height="640" alt="Screenshot uit de video van Bailey Brimhall" loading="lazy"></a>
     <p class="t">De backswing in checkpoints</p>
     <p class="by">Bailey Brimhall</p>
     <button type="button" class="more" data-open="dlg-backswing-checkpoints">Hoe het werkt &rsaquo;</button>
-  </div>
-  <div class="tile" id="over-the-top">
-    <a class="thumb" href="https://www.instagram.com/reel/DfCvcEFMJ8G/" target="_blank" rel="noopener" data-id="over-the-top"><img src="/drills/img/over-the-top.jpg" width="360" height="640" alt="Screenshot uit de video van Grant Lee" loading="lazy"></a>
-    <p class="t">Los je over the top swing op in de takeaway</p>
-    <p class="by">Grant Lee</p>
-    <button type="button" class="more" data-open="dlg-over-the-top">Hoe het werkt &rsaquo;</button>
   </div>
 </div>
 
@@ -229,6 +229,32 @@ footer a{color:var(--mark)}
 
 </div>
 
+<dialog id="dlg-transition">
+  <button type="button" class="x" aria-label="Sluiten">&times;</button>
+  <p class="tag">Transitie</p>
+  <h3>De transitie</h3>
+  <p class="by">JeongWoo Lee, <a href="https://www.instagram.com/jwl726/" rel="noopener" target="_blank">@jwl726</a></p>
+  <p class="k">Wat je ermee traint</p>
+  <p>De wisseling van richting van backswing naar downswing.</p>
+  <p class="k">Zo doe je het</p>
+  <p>Kijk de video voor hoe je het doet.</p>
+  <a class="cta" href="https://www.instagram.com/reel/DgJ6rUMi_oh/" target="_blank" rel="noopener" data-id="transition">Bekijk op Instagram &#8599;</a>
+</dialog>
+<dialog id="dlg-over-the-top">
+  <button type="button" class="x" aria-label="Sluiten">&times;</button>
+  <p class="tag">Takeaway · Over the top</p>
+  <h3>Los je over the top swing op in de takeaway</h3>
+  <p class="by">Grant Lee, <a href="https://www.instagram.com/grantleegolf/" rel="noopener" target="_blank">@grantleegolf</a></p>
+  <p class="k">Wat je ermee traint</p>
+  <p>Een betere takeaway. Neem je de club in het begin te ver naar binnen weg, dan krijg je hem bovenin moeilijk goed, en kom je in de downswing over the top.</p>
+  <p class="k">Zo doe je het</p>
+  <ol>
+    <li>Begin je backswing langzaam, zonder bal.</li>
+    <li>Voel in het eerste stuk dat de clubkop buiten je handen blijft.</li>
+    <li>Zwaai van daaruit naar de top en weer terug. Het idee is dat de club dan vanuit een betere positie kan invallen, in plaats van over the top te komen.</li>
+  </ol>
+  <a class="cta" href="https://www.instagram.com/reel/DfCvcEFMJ8G/" target="_blank" rel="noopener" data-id="over-the-top">Bekijk op Instagram &#8599;</a>
+</dialog>
 <dialog id="dlg-grip">
   <button type="button" class="x" aria-label="Sluiten">&times;</button>
   <p class="tag">Grip</p>
@@ -325,17 +351,6 @@ footer a{color:var(--mark)}
   <p>Kijk de video voor hoe je het doet.</p>
   <a class="cta" href="https://www.instagram.com/reel/DfnqpSoM_ZM/" target="_blank" rel="noopener" data-id="fake-turn">Bekijk op Instagram &#8599;</a>
 </dialog>
-<dialog id="dlg-transition">
-  <button type="button" class="x" aria-label="Sluiten">&times;</button>
-  <p class="tag">Transitie</p>
-  <h3>De transitie</h3>
-  <p class="by">JeongWoo Lee, <a href="https://www.instagram.com/jwl726/" rel="noopener" target="_blank">@jwl726</a></p>
-  <p class="k">Wat je ermee traint</p>
-  <p>De wisseling van richting van backswing naar downswing.</p>
-  <p class="k">Zo doe je het</p>
-  <p>Kijk de video voor hoe je het doet.</p>
-  <a class="cta" href="https://www.instagram.com/reel/DgJ6rUMi_oh/" target="_blank" rel="noopener" data-id="transition">Bekijk op Instagram &#8599;</a>
-</dialog>
 <dialog id="dlg-backswing-checkpoints">
   <button type="button" class="x" aria-label="Sluiten">&times;</button>
   <p class="tag">Backswing · Checkpoints</p>
@@ -346,21 +361,6 @@ footer a{color:var(--mark)}
   <p class="k">Zo doe je het</p>
   <p>Kijk de video voor hoe je het doet.</p>
   <a class="cta" href="https://www.instagram.com/reel/DgBhj12Cmi3/" target="_blank" rel="noopener" data-id="backswing-checkpoints">Bekijk op Instagram &#8599;</a>
-</dialog>
-<dialog id="dlg-over-the-top">
-  <button type="button" class="x" aria-label="Sluiten">&times;</button>
-  <p class="tag">Takeaway · Over the top</p>
-  <h3>Los je over the top swing op in de takeaway</h3>
-  <p class="by">Grant Lee, <a href="https://www.instagram.com/grantleegolf/" rel="noopener" target="_blank">@grantleegolf</a></p>
-  <p class="k">Wat je ermee traint</p>
-  <p>Een betere takeaway. Neem je de club in het begin te ver naar binnen weg, dan krijg je hem bovenin moeilijk goed, en kom je in de downswing over the top.</p>
-  <p class="k">Zo doe je het</p>
-  <ol>
-    <li>Begin je backswing langzaam, zonder bal.</li>
-    <li>Voel in het eerste stuk dat de clubkop buiten je handen blijft.</li>
-    <li>Zwaai van daaruit naar de top en weer terug. Het idee is dat de club dan vanuit een betere positie kan invallen, in plaats van over the top te komen.</li>
-  </ol>
-  <a class="cta" href="https://www.instagram.com/reel/DfCvcEFMJ8G/" target="_blank" rel="noopener" data-id="over-the-top">Bekijk op Instagram &#8599;</a>
 </dialog>
 <dialog id="dlg-open-stance-draw">
   <button type="button" class="x" aria-label="Sluiten">&times;</button>

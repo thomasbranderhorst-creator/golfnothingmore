@@ -100,6 +100,9 @@ footer a{color:var(--mark)}
 <p>His three rules for making a change: slow it down, a lot. Exaggerate, more than you think you should. And film everything.</p>
 <p>That's how we use the drills on this page.</p>
 </div>
+
+<h2 id="episode-1">Episode 1</h2>
+<p class="sub">Four videos that come down to the same thing. This is what we test first.</p>
 <div class="grid">
   <div class="tile">
     <a class="thumb" href="https://www.instagram.com/reel/Dc6K1rKMtJd/" target="_blank" rel="noopener" data-id="the-idea-driver"><img src="/drills/img/the-idea-driver.jpg" width="360" height="640" alt="Screenshot from the video by Tyler Coonts" loading="lazy"></a>
@@ -111,9 +114,19 @@ footer a{color:var(--mark)}
     <p class="t">With an iron</p>
     <p class="by">Tyler Coonts</p>
   </div>
-  <div class="tile">
-    <div class="ep"><b>Our video</b><span>Coming soon</span></div>
+  <div class="tile" id="transition">
+    <a class="thumb" href="https://www.instagram.com/reel/DgJ6rUMi_oh/" target="_blank" rel="noopener" data-id="transition"><img src="/drills/img/transition.jpg" width="360" height="640" alt="Screenshot from the video by JeongWoo Lee" loading="lazy"></a>
+    <p class="t">The transition move</p>
+    <p class="by">JeongWoo Lee</p>
+    <button type="button" class="more" data-open="dlg-transition">How to &rsaquo;</button>
   </div>
+  <div class="tile" id="over-the-top">
+    <a class="thumb" href="https://www.instagram.com/reel/DfCvcEFMJ8G/" target="_blank" rel="noopener" data-id="over-the-top"><img src="/drills/img/over-the-top.jpg" width="360" height="640" alt="Screenshot from the video by Grant Lee" loading="lazy"></a>
+    <p class="t">Fix your over the top swing in the takeaway</p>
+    <p class="by">Grant Lee</p>
+    <button type="button" class="more" data-open="dlg-over-the-top">How to &rsaquo;</button>
+  </div>
+  <div class="tile ep"><b>Our video</b><span>Coming soon</span></div>
 </div>
 
 <h2>Beginner</h2>
@@ -149,7 +162,6 @@ footer a{color:var(--mark)}
     <p class="by">Grant Lee</p>
     <button type="button" class="more" data-open="dlg-shift-turn">How to &rsaquo;</button>
   </div>
-  <div class="tile ep"><b>Episode 1</b><span>Step drill + Shift, turn, shift, turn</span><span>Coming soon</span></div>
 </div>
 
 <h2>Intermediate</h2>
@@ -167,23 +179,11 @@ footer a{color:var(--mark)}
     <p class="by">Grant Lee</p>
     <button type="button" class="more" data-open="dlg-fake-turn">How to &rsaquo;</button>
   </div>
-  <div class="tile" id="transition">
-    <a class="thumb" href="https://www.instagram.com/reel/DgJ6rUMi_oh/" target="_blank" rel="noopener" data-id="transition"><img src="/drills/img/transition.jpg" width="360" height="640" alt="Screenshot from the video by JeongWoo Lee" loading="lazy"></a>
-    <p class="t">The transition move</p>
-    <p class="by">JeongWoo Lee</p>
-    <button type="button" class="more" data-open="dlg-transition">How to &rsaquo;</button>
-  </div>
   <div class="tile" id="backswing-checkpoints">
     <a class="thumb" href="https://www.instagram.com/reel/DgBhj12Cmi3/" target="_blank" rel="noopener" data-id="backswing-checkpoints"><img src="/drills/img/backswing-checkpoints.jpg" width="360" height="640" alt="Screenshot from the video by Bailey Brimhall" loading="lazy"></a>
     <p class="t">The backswing in checkpoints</p>
     <p class="by">Bailey Brimhall</p>
     <button type="button" class="more" data-open="dlg-backswing-checkpoints">How to &rsaquo;</button>
-  </div>
-  <div class="tile" id="over-the-top">
-    <a class="thumb" href="https://www.instagram.com/reel/DfCvcEFMJ8G/" target="_blank" rel="noopener" data-id="over-the-top"><img src="/drills/img/over-the-top.jpg" width="360" height="640" alt="Screenshot from the video by Grant Lee" loading="lazy"></a>
-    <p class="t">Fix your over the top swing in the takeaway</p>
-    <p class="by">Grant Lee</p>
-    <button type="button" class="more" data-open="dlg-over-the-top">How to &rsaquo;</button>
   </div>
 </div>
 
@@ -229,6 +229,32 @@ footer a{color:var(--mark)}
 
 </div>
 
+<dialog id="dlg-transition">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <p class="tag">Transition</p>
+  <h3>The transition move</h3>
+  <p class="by">JeongWoo Lee, <a href="https://www.instagram.com/jwl726/" rel="noopener" target="_blank">@jwl726</a></p>
+  <p class="k">What it trains</p>
+  <p>The change of direction from backswing to downswing.</p>
+  <p class="k">How to do it</p>
+  <p>Watch the video for how to do it.</p>
+  <a class="cta" href="https://www.instagram.com/reel/DgJ6rUMi_oh/" target="_blank" rel="noopener" data-id="transition">Watch on Instagram &#8599;</a>
+</dialog>
+<dialog id="dlg-over-the-top">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <p class="tag">Takeaway · Over the top</p>
+  <h3>Fix your over the top swing in the takeaway</h3>
+  <p class="by">Grant Lee, <a href="https://www.instagram.com/grantleegolf/" rel="noopener" target="_blank">@grantleegolf</a></p>
+  <p class="k">What it trains</p>
+  <p>A better takeaway. If you take the club too far inside early on, it&#x27;s hard to get it in a good spot at the top, and you end up coming over the top on the way down.</p>
+  <p class="k">How to do it</p>
+  <ol>
+    <li>Start your backswing slowly, without a ball.</li>
+    <li>In the first part, feel like the clubhead stays outside your hands.</li>
+    <li>Swing to the top from there and back down. The idea is that the club can drop in from a better position instead of coming over the top.</li>
+  </ol>
+  <a class="cta" href="https://www.instagram.com/reel/DfCvcEFMJ8G/" target="_blank" rel="noopener" data-id="over-the-top">Watch on Instagram &#8599;</a>
+</dialog>
 <dialog id="dlg-grip">
   <button type="button" class="x" aria-label="Close">&times;</button>
   <p class="tag">Grip</p>
@@ -325,17 +351,6 @@ footer a{color:var(--mark)}
   <p>Watch the video for how to do it.</p>
   <a class="cta" href="https://www.instagram.com/reel/DfnqpSoM_ZM/" target="_blank" rel="noopener" data-id="fake-turn">Watch on Instagram &#8599;</a>
 </dialog>
-<dialog id="dlg-transition">
-  <button type="button" class="x" aria-label="Close">&times;</button>
-  <p class="tag">Transition</p>
-  <h3>The transition move</h3>
-  <p class="by">JeongWoo Lee, <a href="https://www.instagram.com/jwl726/" rel="noopener" target="_blank">@jwl726</a></p>
-  <p class="k">What it trains</p>
-  <p>The change of direction from backswing to downswing.</p>
-  <p class="k">How to do it</p>
-  <p>Watch the video for how to do it.</p>
-  <a class="cta" href="https://www.instagram.com/reel/DgJ6rUMi_oh/" target="_blank" rel="noopener" data-id="transition">Watch on Instagram &#8599;</a>
-</dialog>
 <dialog id="dlg-backswing-checkpoints">
   <button type="button" class="x" aria-label="Close">&times;</button>
   <p class="tag">Backswing · Checkpoints</p>
@@ -346,21 +361,6 @@ footer a{color:var(--mark)}
   <p class="k">How to do it</p>
   <p>Watch the video for how to do it.</p>
   <a class="cta" href="https://www.instagram.com/reel/DgBhj12Cmi3/" target="_blank" rel="noopener" data-id="backswing-checkpoints">Watch on Instagram &#8599;</a>
-</dialog>
-<dialog id="dlg-over-the-top">
-  <button type="button" class="x" aria-label="Close">&times;</button>
-  <p class="tag">Takeaway · Over the top</p>
-  <h3>Fix your over the top swing in the takeaway</h3>
-  <p class="by">Grant Lee, <a href="https://www.instagram.com/grantleegolf/" rel="noopener" target="_blank">@grantleegolf</a></p>
-  <p class="k">What it trains</p>
-  <p>A better takeaway. If you take the club too far inside early on, it&#x27;s hard to get it in a good spot at the top, and you end up coming over the top on the way down.</p>
-  <p class="k">How to do it</p>
-  <ol>
-    <li>Start your backswing slowly, without a ball.</li>
-    <li>In the first part, feel like the clubhead stays outside your hands.</li>
-    <li>Swing to the top from there and back down. The idea is that the club can drop in from a better position instead of coming over the top.</li>
-  </ol>
-  <a class="cta" href="https://www.instagram.com/reel/DfCvcEFMJ8G/" target="_blank" rel="noopener" data-id="over-the-top">Watch on Instagram &#8599;</a>
 </dialog>
 <dialog id="dlg-open-stance-draw">
   <button type="button" class="x" aria-label="Close">&times;</button>
