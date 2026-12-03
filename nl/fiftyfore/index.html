@@ -358,6 +358,14 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
 .ffx .btn-mail{background:var(--red);color:#FFF6EA;border-radius:.35rem;box-shadow:0 .2rem 0 rgba(0,0,0,.2)}
 .ffx .btn-mail:hover{background:#D9563B;color:#FFF6EA}
 .ffx .ff-list li{background:var(--raise);border-left:3px solid var(--gold)}
+.ff-pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem}
+.ff-pts li{position:relative;padding-left:2rem;color:var(--soft);line-height:1.45;opacity:0;transform:translateY(.6rem);animation:ffpt .55s cubic-bezier(.2,.7,.2,1) forwards}
+.ff-pts li b{color:var(--ink)}
+.ff-pts li::before{content:"";position:absolute;left:0;top:.2rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpath d=%27M4 8.4l2.6 2.6L12 5.6%27 fill=%27none%27 stroke=%27%231F2A44%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/80% no-repeat}
+.ff-pts li:nth-child(1){animation-delay:.35s}.ff-pts li:nth-child(2){animation-delay:.75s}.ff-pts li:nth-child(3){animation-delay:1.15s}.ff-pts li:nth-child(4){animation-delay:1.55s}
+.ff-herotext .btn-mail{opacity:0;animation:ffpt .55s ease-out 1.95s forwards}
+@keyframes ffpt{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ff-pts li,.ff-herotext .btn-mail{opacity:1;transform:none;animation:none}}
 .ffx .ff-list b{color:var(--ink)}
 .ffx .ff-list li{color:var(--soft)}
 .ffx .ff-price{background:var(--gold);color:#1F2A44;border-radius:.4rem}
@@ -426,6 +434,12 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
     <p class="label">Iedere golfer begint met handicap 54</p>
     <h1 class="ffh"><span class="s">Fifty Fore</span> <span class="c">Club</span></h1>
     <p class="lede">Een societyclub voor beginners, hoge handicappers en iedereen die vooral een leuke dag op de baan wil. <b>Samen golfen met mensen van jouw niveau, uit je eigen regio en de rest van Nederland.</b></p>
+    <ul class="ff-pts">
+     <li><b>Geen duur lidmaatschap van één baan.</b> €49 per jaar, en greenfee alleen als je meespeelt.</li>
+     <li><b>Steeds een andere baan</b> en nieuwe medespelers.</li>
+     <li><b>Minstens één landelijke societydag per kwartaal</b>, later ook speeldagen in je eigen regio.</li>
+     <li><b>Wij regelen de flights en starttijden</b>, jij komt alleen golfen.</li>
+    </ul>
     <a class="btn-mail" href="#aanmelden">Meld je aan</a>
    </div>
    <picture class="ff-bord"><source srcset="/img/home/fiftyfore-bord.webp" type="image/webp"><img src="/img/home/fiftyfore-bord.jpg" width="720" height="1018" alt="Het bord van de Fifty Fore Club: een Nederlandse golfsociety voor beginners en hoge handicappers, nu open voor aanmeldingen"></picture>
