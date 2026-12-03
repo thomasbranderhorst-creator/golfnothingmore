@@ -362,8 +362,8 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
 .ff-pts li{position:relative;padding-left:2rem;color:var(--soft);line-height:1.45;opacity:0;transform:translateY(.6rem);animation:ffpt .55s cubic-bezier(.2,.7,.2,1) forwards}
 .ff-pts li b{color:var(--ink)}
 .ff-pts li::before{content:"";position:absolute;left:0;top:.2rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpath d=%27M4 8.4l2.6 2.6L12 5.6%27 fill=%27none%27 stroke=%27%231F2A44%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/80% no-repeat}
-.ff-pts li:nth-child(1){animation-delay:.35s}.ff-pts li:nth-child(2){animation-delay:.75s}.ff-pts li:nth-child(3){animation-delay:1.15s}.ff-pts li:nth-child(4){animation-delay:1.55s}
-.ff-herotext .btn-mail{opacity:0;animation:ffpt .55s ease-out 1.95s forwards}
+.ff-pts li:nth-child(1){animation-delay:.35s}.ff-pts li:nth-child(2){animation-delay:.75s}.ff-pts li:nth-child(3){animation-delay:1.15s}.ff-pts li:nth-child(4){animation-delay:1.55s}.ff-pts li:nth-child(5){animation-delay:1.95s}
+.ff-herotext .btn-mail{opacity:0;animation:ffpt .55s ease-out 2.35s forwards}
 @keyframes ffpt{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ff-pts li,.ff-herotext .btn-mail{opacity:1;transform:none;animation:none}}
 .ffx .ff-list b{color:var(--ink)}
@@ -435,10 +435,11 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
     <h1 class="ffh"><span class="s">Fifty Fore</span> <span class="c">Club</span></h1>
     <p class="lede">Een societyclub voor beginners, hoge handicappers en iedereen die vooral een leuke dag op de baan wil. <b>Samen golfen met mensen van jouw niveau, uit je eigen regio en de rest van Nederland.</b></p>
     <ul class="ff-pts">
-     <li><b>Geen duur lidmaatschap van één baan.</b> €49 per jaar, en greenfee alleen als je meespeelt.</li>
-     <li><b>Steeds een andere baan</b> en nieuwe medespelers.</li>
-     <li><b>Minstens één landelijke societydag per kwartaal</b>, later ook speeldagen in je eigen regio.</li>
-     <li><b>Wij regelen de flights en starttijden</b>, jij komt alleen golfen.</li>
+     <li><b>Geen duur clublidmaatschap</b></li>
+     <li><b>€49 per jaar, greenfee alleen als je speelt</b></li>
+     <li><b>Elk kwartaal een landelijke societydag</b></li>
+     <li><b>Steeds een andere baan</b></li>
+     <li><b>Wij regelen flights en starttijden</b></li>
     </ul>
     <a class="btn-mail" href="#aanmelden">Meld je aan</a>
    </div>
@@ -517,31 +518,7 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
 
   <section id="golftaal">
     <p class="label">Nieuw in golf?</p>
-    <h2>Golftaal in gewone woorden</h2>
-    <p class="body">Op deze pagina staan een paar woorden die niet iedereen kent. Dit betekenen ze.</p>
-    <dl class="ff-dl">
-      <div><dt>Greenfee</dt><dd>Het bedrag voor één ronde op een baan waar je geen lid bent. Bij ons betaal je die zelf aan de baan, alleen als je meespeelt.</dd></div>
-      <div><dt>Handicap 54 (vroeger GVB)</dt><dd>Het bewijs dat je de regels kent en de basis beheerst. Vroeger heette het golfvaardigheidsbewijs. Je hebt het op de meeste banen nodig.</dd></div>
-      <div><dt>Handicap</dt><dd>Hoeveel slagen je gemiddeld meer nodig hebt dan par. Iedereen begint met handicap 54, en hoe beter je speelt, hoe lager hij wordt.</dd></div>
-      <div><dt>Flight</dt><dd>De groep waarmee je een ronde speelt, maximaal vier spelers. Wij delen de flights in op niveau.</dd></div>
-      <div><dt>Starttijd</dt><dd>Het tijdstip waarop je flight mag beginnen. Bij onze speeldagen regelen wij die.</dd></div>
-      <div><dt>Societydag</dt><dd>Een speeldag van de club, met een groep leden op een baan.</dd></div>
-    </dl>
-    <p class="body" style="margin-top:1.4rem">Meer weten? Lees onze uitleg voor beginners.</p>
-    <div class="ff-cards" style="margin-top:1.4rem">
-      <a class="has-img" href="/nl/fiftyfore/golftermen/"><picture><source srcset="/img/home/gids-golftermen.webp" type="image/webp"><img src="/img/home/gids-golftermen.jpg" width="800" height="500" alt="" loading="lazy"></picture><b>Golftermen</b><span>Van greenfee tot flight: de woorden die je op de baan hoort, in gewone taal.</span></a>
-      <a class="has-img" href="/nl/fiftyfore/golfregels/"><picture><source srcset="/img/home/gids-golfregels.webp" type="image/webp"><img src="/img/home/gids-golfregels.jpg" width="800" height="500" alt="" loading="lazy"></picture><b>Golfregels</b><span>De regels en afspraken die je echt nodig hebt in je eerste rondes.</span></a>
-      <a class="has-img" href="/nl/fiftyfore/golftips/"><picture><source srcset="/img/home/gids-golftips.webp" type="image/webp"><img src="/img/home/gids-golftips.jpg" width="800" height="500" alt="" loading="lazy"></picture><b>Golftips</b><span>Praktische tips voor je eerste rondes op een echte baan.</span></a>
-      <a class="has-img" href="/nl/fiftyfore/dag-op-de-baan/"><picture><source srcset="/img/home/gids-dag-op-de-baan.webp" type="image/webp"><img src="/img/home/gids-dag-op-de-baan.jpg" width="800" height="500" alt="" loading="lazy"></picture><b>Een dag op de baan</b><span>Starttijd, flight, lus en doorlaten: zo gaat een ronde.</span></a>
-      <a class="has-img" href="/nl/fiftyfore/handicap-54-halen/"><picture><source srcset="/img/home/gids-handicap-54-halen.webp" type="image/webp"><img src="/img/home/gids-handicap-54-halen.jpg" width="800" height="500" alt="" loading="lazy"></picture><b>Je GVB halen</b><span>Waar je handicap 54 haalt, wat het kost en of het verloopt.</span></a>
-      <a class="has-img" href="/nl/fiftyfore/handicap/"><picture><source srcset="/img/home/gids-handicap.webp" type="image/webp"><img src="/img/home/gids-handicap.jpg" width="800" height="500" alt="" loading="lazy"></picture><b>Je handicap</b><span>Hoe je handicap omlaag gaat, en waarom je geen 20 kaarten nodig hebt.</span></a>
-      <a class="has-img" href="/nl/fiftyfore/handicap-voorbeeld/"><picture><source srcset="/img/home/gids-handicap-voorbeeld.webp" type="image/webp"><img src="/img/home/gids-handicap-voorbeeld.jpg" width="800" height="500" alt="" loading="lazy"></picture><b>Van 54 naar 48,8</b><span>Een echt voorbeeld: hoe één goede ronde ruim 5 slagen van de handicap afhaalde.</span></a>
-      <a class="has-img" href="/nl/fiftyfore/lid-worden/"><picture><source srcset="/img/home/gids-lid-worden.webp" type="image/webp"><img src="/img/home/gids-lid-worden.jpg" width="800" height="500" alt="" loading="lazy"></picture><b>Lid worden?</b><span>Moet je lid zijn van een golfclub om te spelen?</span></a>
-      <a class="has-img" href="/nl/fiftyfore/uitrusting/"><picture><source srcset="/img/home/gids-uitrusting.webp" type="image/webp"><img src="/img/home/gids-uitrusting.jpg" width="800" height="500" alt="" loading="lazy"></picture><b>Je golftas</b><span>Welke clubs je minimaal nodig hebt, en wat je nog meer meeneemt.</span></a>
-      <a class="has-img" href="/nl/fiftyfore/spelvormen/"><picture><source srcset="/img/home/gids-spelvormen.webp" type="image/webp"><img src="/img/home/gids-spelvormen.jpg" width="800" height="500" alt="" loading="lazy"></picture><b>Spelvormen</b><span>Stableford, strokeplay, matchplay en scramble: zo tel je.</span></a>
-      <a class="has-img" href="/nl/fiftyfore/praktisch/"><picture><source srcset="/img/home/gids-praktisch.webp" type="image/webp"><img src="/img/home/gids-praktisch.jpg" width="800" height="500" alt="" loading="lazy"></picture><b>Praktisch</b><span>Hoe lang duurt een ronde, en wat kost het om te beginnen?</span></a>
-      <a href="/nl/drills/"><b>Golfoefeningen</b><span>Oefeningen die we zelf doen, met video's van golfers en coaches.</span></a>
-    </div>
+    <p class="body">Greenfee, flight, handicap 54: we leggen het uit in gewone woorden. <a href="/nl/fiftyfore/beginners/">Lees de uitleg voor beginners</a>.</p>
   </section>
 
   <section>
