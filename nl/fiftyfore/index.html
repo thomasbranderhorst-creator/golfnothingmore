@@ -560,7 +560,7 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
       <label>Telefoonnummer (voor WhatsApp)<input type="tel" name="fields[phone]" autocomplete="tel" placeholder="06 12345678" required></label>
       <div class="ff-grid">
         <label>Geslacht<select name="fields[geslacht]" required><option value="">Kies</option><option>Man</option><option>Vrouw</option><option>Zeg ik liever niet</option></select></label>
-        <label>Leeftijd<select name="fields[leeftijd]" required><option value="">Kies</option><option>18 tot 34</option><option>35 tot 44</option><option>45 tot 54</option><option>55 tot 64</option><option>65 of ouder</option></select></label>
+        <label>Leeftijd<input type="number" name="fields[leeftijd]" inputmode="numeric" min="18" max="99" step="1" placeholder="Bijv. 52" required></label>
       </div>
       <label>Hoe lang golf je al?<select name="fields[ervaring]" required><option value="">Kies</option><option>Ik begin net</option><option>Minder dan 1 jaar</option><option>1 tot 3 jaar</option><option>3 tot 10 jaar</option><option>Meer dan 10 jaar</option></select></label>
       <label>Je handicap<select name="fields[handicap]" required><option value="">Kies</option><option>Nog geen GVB</option><option>54</option><option>36,1 tot 53,9</option><option>28,1 tot en met 36</option><option>28 of lager</option></select></label>
@@ -587,6 +587,7 @@ f.addEventListener('submit',function(ev){ev.preventDefault();
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){say('Dat e-mailadres klopt niet helemaal.',true);return;}
  if((v('phone').replace(/[^0-9]/g,'')).length<9){say('Vul je telefoonnummer in, dan kunnen we je toevoegen aan de WhatsApp-groep.',true);return;}
  if(!v('geslacht')||!v('leeftijd')){say('Vul nog je geslacht en leeftijd in.',true);return;}
+ var lf=parseInt(v('leeftijd'),10);if(!(lf>=18&&lf<=99)||String(lf)!==v('leeftijd')){say('Vul je leeftijd in als getal, bijvoorbeeld 52.',true);return;}
  if(!v('ervaring')||!v('handicap')||!v('city')){say('Vul nog in hoe lang je golft, je handicap en je woonplaats.',true);return;}
  if(!document.getElementById('ffwa').checked){say('Vink aan dat we je via WhatsApp mogen berichten. Zonder WhatsApp kun je helaas niet meedoen.',true);return;}
  b.disabled=true;b.textContent='Versturen...';
