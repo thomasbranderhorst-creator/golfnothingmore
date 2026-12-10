@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Swing analyzer &middot; Golf, nothing more</title>
+<meta name="description" content="Film your swing on your phone and check it with free tools. Your video stays on your phone.">
+<meta property="og:title" content="Swing analyzer">
+<meta property="og:description" content="Film your swing on your phone and check it with free tools. Your video stays on your phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://golfnothingmore.com/swing-analyzer/">
+<link rel="canonical" href="https://golfnothingmore.com/swing-analyzer/">
+<link rel="icon" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<script defer src="https://plausible.io/js/pa-jfuoECYdUyseGoZYZfrYs.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<style>
+:root{--bg:#F9F2E9;--panel:#FDFAF4;--fg:#101A15;--dim:#5C6A61;--rule:#E3D9C6;--mark:#14512F;
+--accent:#A85814;--paper:#F2EAD5;--ink:#101A15;
+--display:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"Newsreader",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1511;--panel:#141D18;--fg:#E6EDE6;
+--dim:#97A69C;--rule:#2A3630;--mark:#8FC9A8;--accent:#E0974C;--paper:#0E1511;--ink:#E6EDE6;color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.55;
+margin:0;padding-inline:16px;padding-block:1.4rem 3rem}
+.wrap{max-width:44rem;margin:0 auto}
+.text{max-width:34rem}
+.lang{text-align:right;font-family:var(--display);font-size:.78rem;margin:0 0 1rem}
+.lang a{color:var(--dim);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:.25rem .7rem}
+.eyebrow{font-family:var(--display);font-size:.68rem;font-weight:600;letter-spacing:.14em;
+text-transform:uppercase;color:var(--dim);margin:0;text-align:center}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,7vw,2.4rem);line-height:1.08;
+letter-spacing:-.02em;margin:.5rem 0 0;text-align:center}
+h2{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.01em;margin:3rem 0 .3rem}
+.sub{color:var(--dim);margin:0 0 1rem}
+h4{font-family:var(--display);font-weight:600;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:1.6rem 0 .6rem}
+.lede{text-align:center;color:var(--dim);margin:1rem auto 0;max-width:28rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:30rem){.grid{gap:8px}}
+.tile{min-width:0}
+.tile.ep{align-self:start}
+.thumb{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:var(--panel)}
+.thumb img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.tile .t{font-family:var(--display);font-weight:700;font-size:.92rem;line-height:1.25;margin:.5rem 0 .1rem}
+.tile .by{font-family:var(--display);font-size:.78rem;color:var(--dim);margin:0;overflow-wrap:anywhere}
+.tile .more{font-family:var(--display);font-weight:600;font-size:.8rem;color:var(--mark);background:none;border:0;padding:.3rem 0;cursor:pointer}
+@media (max-width:30rem){.tile .t{font-size:.8rem}.tile .by{font-size:.7rem}}
+.ep{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:9/16;border:2px dashed var(--ink);
+border-radius:10px;font-family:var(--display);font-weight:700;text-align:center;padding:.5rem}
+.ep b{font-size:1rem}.ep span+span{margin-top:.6rem}.ep span{font-weight:500;font-size:.75rem;color:var(--dim);margin-top:.2rem}
+a.ep{color:var(--fg);text-decoration:none}
+dialog{border:1px solid var(--rule);border-radius:14px;background:var(--panel);color:var(--fg);padding:1.2rem 1.2rem 1.3rem;
+max-width:30rem;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .tag{font-family:var(--display);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0}
+dialog h3{font-family:var(--display);font-weight:700;font-size:1.2rem;margin:.2rem 0 .2rem}
+dialog .by{font-family:var(--display);font-size:.85rem;color:var(--dim);margin:0 0 .6rem}
+dialog .by a{color:var(--mark)}
+dialog .k{font-family:var(--display);font-size:.78rem;font-weight:600;color:var(--mark);margin:.9rem 0 .2rem}
+dialog p{margin:.2rem 0}dialog ol{margin:.2rem 0 0;padding-left:1.2rem}dialog li{margin:.2rem 0}
+dialog .x{position:absolute;top:.6rem;right:.8rem;background:none;border:0;font-size:1.5rem;line-height:1;color:var(--dim);cursor:pointer}
+.cta{display:block;text-align:center;font-family:var(--display);font-weight:700;font-size:1.05rem;border-radius:999px;
+padding:.9rem 1.4rem;background:var(--mark);color:var(--paper);text-decoration:none;margin-top:.8rem}
+.cta.alt{background:transparent;color:var(--mark);border:1px solid var(--mark)}
+.fine{font-size:.85rem;color:var(--dim)}
+.signup{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--mark);padding:1.3rem 1.35rem;margin:3rem 0 0;max-width:34rem}
+.signup h3{font-family:var(--display);font-size:1.15rem;font-weight:700;margin:0 0 .4rem}
+.signup p{margin:0 0 1rem;font-size:.97rem;color:var(--dim)}
+.signup form{display:flex;gap:.6rem;flex-wrap:wrap}
+.signup input[type=email]{flex:1 1 15rem;min-width:0;font:inherit;font-size:1rem;padding:.7rem .8rem;background:var(--bg);color:var(--fg);border:1px solid var(--rule)}
+.signup button{font-family:var(--display);font-weight:700;font-size:.95rem;padding:.7rem 1.1rem;background:var(--mark);color:var(--bg);border:0;cursor:pointer}
+.signup button:disabled{opacity:.6;cursor:default}
+.signup .fine{margin:.7rem 0 0;font-size:.82rem}
+.signup .confirm{margin:.8rem 0 0;font-size:.95rem;color:var(--mark)}
+.signup .confirm.is-error{color:var(--accent)}
+footer{margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1rem;font-size:.85rem;color:var(--dim);text-align:center}
+footer a{color:var(--mark)}
+.tool{margin:2rem -16px 0}
+.tool iframe{display:block;width:100%;height:1500px;border:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="eyebrow">Golf, nothing more</p>
+<h1>Swing analyzer</h1>
+<p class="lede">Film your swing on your phone and check it, for example your head and your lead hip. About 60 drills are built in. Free, no ads, and your video never leaves your phone.</p>
+
+</div>
+<div class="tool">
+<iframe src="https://golfershelpinggolfers.com/golfnothingmore/" title="Swing analyzer by Ray Nielsen" allow="camera; fullscreen" loading="lazy"></iframe>
+</div>
+<div class="wrap">
+
+<p class="fine" style="text-align:center;margin-top:1.4rem">The analyzer is built by Ray Nielsen of <a href="https://golfershelpinggolfers.com/" rel="noopener" target="_blank" style="color:var(--mark)">Golfers Helping Golfers</a>. Thanks Ray.</p>
+
+<footer>
+  <p><a href="https://golfnothingmore.com/">golfnothingmore.com</a> &middot; <a href="/privacy.html">Privacy</a></p>
+</footer>
+
+</div>
+</body>
+</html>
