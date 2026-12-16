@@ -39,6 +39,9 @@
 .ff-price{background:var(--green);color:var(--on-green);padding:1.4rem 1.5rem;max-width:34rem}
 .ff-price p.body,.ff-price p.body b{color:inherit}
 .ff-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ff-gd{border:0;padding:0;margin:0;min-width:0}
+.ff-gd legend{font-family:var(--display);font-size:.9rem;font-weight:600;padding:0;margin:0 0 .35rem}
+.ff-gd-row{display:grid;grid-template-columns:5.2rem minmax(0,1fr) 6.2rem;gap:.5rem}
 @media (max-width:44rem){.ff-grid{grid-template-columns:1fr}}
 .ff-tag{display:inline-block;font:600 .7rem var(--display);letter-spacing:.1em;text-transform:uppercase;padding:.2rem .5rem;margin-bottom:.6rem;background:var(--green);color:var(--on-green)}
 .ff-tag.free{background:transparent;color:var(--green);border:1px solid var(--green)}
@@ -516,10 +519,9 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
         <label>E-mailadres<input type="email" name="fields[email]" autocomplete="email" required></label>
       </div>
       <label>Telefoonnummer (voor WhatsApp)<input type="tel" name="fields[phone]" autocomplete="tel" placeholder="06 12345678" required></label>
-      <div class="ff-grid">
-        <label>Geslacht<select name="fields[geslacht]" required><option value="">Kies</option><option>Man</option><option>Vrouw</option><option>Zeg ik liever niet</option></select></label>
-        <label>Geboortedatum<input type="date" name="fields[geboortedatum]" min="1925-01-01" autocomplete="bday" placeholder="dd-mm-jjjj" required></label>
-      </div>
+      <label>Geslacht<select name="fields[geslacht]" required><option value="">Kies</option><option>Man</option><option>Vrouw</option><option>Zeg ik liever niet</option></select></label>
+      <fieldset class="ff-gd"><legend>Geboortedatum</legend><div class="ff-gd-row"><select id="gd_d" aria-label="Dag" autocomplete="bday-day"><option value="">Dag</option></select><select id="gd_m" aria-label="Maand" autocomplete="bday-month"><option value="">Maand</option><option value="1">januari</option><option value="2">februari</option><option value="3">maart</option><option value="4">april</option><option value="5">mei</option><option value="6">juni</option><option value="7">juli</option><option value="8">augustus</option><option value="9">september</option><option value="10">oktober</option><option value="11">november</option><option value="12">december</option></select><select id="gd_j" aria-label="Jaar" autocomplete="bday-year"><option value="">Jaar</option></select></div></fieldset>
+      <input type="hidden" name="fields[geboortedatum]" value="">
       <label>Wat is je woonplaats?<input type="text" name="fields[city]" autocomplete="address-level2" maxlength="60" required></label>
       <span class="check"><input type="checkbox" id="ffwa" name="fields[whatsapp_ok]" value="ja" required><label for="ffwa" style="display:inline;font-family:var(--body);font-weight:400">Jullie mogen me via WhatsApp een bericht sturen over de cursusdag. Als lid kom ik in de WhatsApp-groepen, waar andere leden mijn telefoonnummer zien.</label></span>
       <span class="check"><input type="checkbox" id="ffdeals" name="fields[deals_optin]" value="ja"><label for="ffdeals" style="display:inline;font-family:var(--body);font-weight:400">Golf, nothing more mag mij via de mail promo&#39;s sturen, mits die golfgerelateerd zijn.</label></span>
@@ -535,6 +537,7 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
       <p class="ff-msg" id="ffmsg" role="status" aria-live="polite"></p>
     </form>
 <script>
+(function(){var d=document.getElementById('gd_d'),j=document.getElementById('gd_j'),y=new Date().getFullYear(),i;if(d)for(i=1;i<=31;i++)d.add(new Option(String(i),String(i)));if(j)for(i=y-18;i>=y-100;i--)j.add(new Option(String(i),String(i)));})();
 (function(){var f=document.getElementById('ffform');if(!f||!window.fetch)return;var b=document.getElementById('ffbtn'),m=document.getElementById('ffmsg');
 var ffsrc='';try{var sm=location.search.match(/[?&]src=([A-Za-z0-9_-]{1,32})/);if(sm){ffsrc=sm[1].toLowerCase();f.querySelector('[name="fields[signup_source]"]').value='fiftyfore-starter-'+ffsrc;}}catch(_){}
 function say(t,e){m.textContent=t;m.className='ff-msg'+(e?' err':'');}
@@ -544,10 +547,12 @@ f.addEventListener('submit',function(ev){ev.preventDefault();
  if(!v('name')){say('Vul je voornaam even in.',true);return;}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){say('Dat e-mailadres klopt niet helemaal.',true);return;}
  if((v('phone').replace(/[^0-9]/g,'')).length<9){say('Vul je telefoonnummer in, dan kunnen we je via WhatsApp bereiken.',true);return;}
- if(!v('geslacht')||!v('geboortedatum')){say('Vul nog je geslacht en geboortedatum in.',true);return;}
- var gdx=f.querySelector('[name="fields[geboortedatum]"]'),gd=v('geboortedatum'),gn=gd.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);if(gn){gd=gn[3]+'-'+('0'+gn[2]).slice(-2)+'-'+('0'+gn[1]).slice(-2);gdx.value=gd;}
- var gm=gd.match(/^(\d{4})-(\d{2})-(\d{2})$/),nu=new Date(),lf=-1;if(gm){lf=nu.getFullYear()-(+gm[1]);if(nu.getMonth()+1<+gm[2]||(nu.getMonth()+1===+gm[2]&&nu.getDate()<+gm[3]))lf--;}
- if(!(lf>=18&&lf<=99)){say('Vul je geboortedatum in, bijvoorbeeld 14-03-1972. Meedoen kan vanaf 18 jaar.',true);return;}
+ var dd=+document.getElementById('gd_d').value,mm=+document.getElementById('gd_m').value,jj=+document.getElementById('gd_j').value;
+ if(!v('geslacht')||!dd||!mm||!jj){say('Vul nog je geslacht en geboortedatum in.',true);return;}
+ if(new Date(jj,mm-1,dd).getMonth()!==mm-1){say('Die datum bestaat niet. Kijk nog even naar de dag en de maand.',true);return;}
+ var nu=new Date(),lf=nu.getFullYear()-jj;if(nu.getMonth()+1<mm||(nu.getMonth()+1===mm&&nu.getDate()<dd))lf--;
+ if(lf<18){say('Meedoen kan vanaf 18 jaar.',true);return;}
+ f.querySelector('[name="fields[geboortedatum]"]').value=jj+'-'+('0'+mm).slice(-2)+'-'+('0'+dd).slice(-2);
  f.querySelector('[name="fields[leeftijd]"]').value=String(lf);
  if(!v('city')){say('Vul nog je woonplaats in.',true);return;}
  if(!document.getElementById('ffwa').checked){say('Vink aan dat we je via WhatsApp mogen berichten. Zonder WhatsApp kun je helaas niet meedoen.',true);return;}
@@ -555,7 +560,7 @@ f.addEventListener('submit',function(ev){ev.preventDefault();
  fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){return r.json().catch(function(){return null;});}).then(function(d){
   if(d&&d.success===false){say('Er ging iets mis. Probeer het zo nog eens.',true);return;}
   try{plausible('Fifty Fore aanmelding',{props:{woonplaats:v('city'),src:'starter'+(ffsrc?'-'+ffsrc:'')}});}catch(_){}
-  f.querySelectorAll('label,.check,button,.ff-note,.ff-grid').forEach(function(x){x.style.display='none';});
+  f.querySelectorAll('label,.check,button,.ff-note,.ff-grid,.ff-gd').forEach(function(x){x.style.display='none';});
   say('Bedankt! Je krijgt nu een mail van ons. Klik op de knop daarin om je aanmelding te bevestigen. Niets ontvangen? Kijk ook bij Ongewenst of spam. Daarna nemen we contact met je op over de datum en de betaling.');
  }).catch(function(){say('Er ging iets mis aan onze kant. Probeer het zo nog eens, of mail fiftyfore@golfnothingmore.com.',true);}).then(function(){b.disabled=false;b.textContent='Meld me aan voor de Starter';});
 });})();
