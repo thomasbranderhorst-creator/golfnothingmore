@@ -518,7 +518,7 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
       <label>Telefoonnummer (voor WhatsApp)<input type="tel" name="fields[phone]" autocomplete="tel" placeholder="06 12345678" required></label>
       <div class="ff-grid">
         <label>Geslacht<select name="fields[geslacht]" required><option value="">Kies</option><option>Man</option><option>Vrouw</option><option>Zeg ik liever niet</option></select></label>
-        <label>Leeftijd<input type="number" name="fields[leeftijd]" inputmode="numeric" min="18" max="99" step="1" placeholder="Bijv. 52" required></label>
+        <label>Geboortedatum<input type="date" name="fields[geboortedatum]" min="1925-01-01" autocomplete="bday" placeholder="dd-mm-jjjj" required></label>
       </div>
       <label>Wat is je woonplaats?<input type="text" name="fields[city]" autocomplete="address-level2" maxlength="60" required></label>
       <span class="check"><input type="checkbox" id="ffwa" name="fields[whatsapp_ok]" value="ja" required><label for="ffwa" style="display:inline;font-family:var(--body);font-weight:400">Jullie mogen me via WhatsApp een bericht sturen over de cursusdag. Als lid kom ik in de WhatsApp-groepen, waar andere leden mijn telefoonnummer zien.</label></span>
@@ -526,6 +526,7 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
       <input type="hidden" name="fields[ervaring]" value="Ik begin net">
       <input type="hidden" name="fields[handicap]" value="Nog geen GVB">
       <input type="hidden" name="fields[signup_source]" value="fiftyfore-starter">
+      <input type="hidden" name="fields[leeftijd]" value="">
       <input type="hidden" name="ml-submit" value="1">
       <input type="hidden" name="anticsrf" value="true">
       <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;overflow:hidden;"><input type="text" id="ffhp" name="ff_hp" tabindex="-1" autocomplete="off"></div>
@@ -543,8 +544,11 @@ f.addEventListener('submit',function(ev){ev.preventDefault();
  if(!v('name')){say('Vul je voornaam even in.',true);return;}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){say('Dat e-mailadres klopt niet helemaal.',true);return;}
  if((v('phone').replace(/[^0-9]/g,'')).length<9){say('Vul je telefoonnummer in, dan kunnen we je via WhatsApp bereiken.',true);return;}
- if(!v('geslacht')||!v('leeftijd')){say('Vul nog je geslacht en leeftijd in.',true);return;}
- var lf=parseInt(v('leeftijd'),10);if(!(lf>=18&&lf<=99)||String(lf)!==v('leeftijd')){say('Vul je leeftijd in als getal, bijvoorbeeld 52.',true);return;}
+ if(!v('geslacht')||!v('geboortedatum')){say('Vul nog je geslacht en geboortedatum in.',true);return;}
+ var gdx=f.querySelector('[name="fields[geboortedatum]"]'),gd=v('geboortedatum'),gn=gd.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);if(gn){gd=gn[3]+'-'+('0'+gn[2]).slice(-2)+'-'+('0'+gn[1]).slice(-2);gdx.value=gd;}
+ var gm=gd.match(/^(\d{4})-(\d{2})-(\d{2})$/),nu=new Date(),lf=-1;if(gm){lf=nu.getFullYear()-(+gm[1]);if(nu.getMonth()+1<+gm[2]||(nu.getMonth()+1===+gm[2]&&nu.getDate()<+gm[3]))lf--;}
+ if(!(lf>=18&&lf<=99)){say('Vul je geboortedatum in, bijvoorbeeld 14-03-1972. Meedoen kan vanaf 18 jaar.',true);return;}
+ f.querySelector('[name="fields[leeftijd]"]').value=String(lf);
  if(!v('city')){say('Vul nog je woonplaats in.',true);return;}
  if(!document.getElementById('ffwa').checked){say('Vink aan dat we je via WhatsApp mogen berichten. Zonder WhatsApp kun je helaas niet meedoen.',true);return;}
  b.disabled=true;b.textContent='Versturen...';
