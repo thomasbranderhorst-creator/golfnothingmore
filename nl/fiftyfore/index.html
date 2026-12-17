@@ -368,6 +368,12 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
 .ff-pts li:nth-child(1){animation-delay:.35s}.ff-pts li:nth-child(2){animation-delay:.75s}.ff-pts li:nth-child(3){animation-delay:1.15s}.ff-pts li:nth-child(4){animation-delay:1.55s}.ff-pts li:nth-child(5){animation-delay:1.95s}.ff-pts li:nth-child(6){animation-delay:2.35s}
 .ff-herotext .btn-mail{opacity:0;animation:ffpt .55s ease-out 2.75s forwards}
 @keyframes ffpt{to{opacity:1;transform:none}}
+.ffh-sm .s{font-size:clamp(2rem,6vw,2.8rem)}
+.ffh-sm .c{font-size:clamp(.8rem,2vw,1rem);margin-top:.3rem}
+.ffh-sm .c::before,.ffh-sm .c::after{width:1.4rem;height:2px}
+.ff-claim{font-family:var(--display);font-weight:700;font-size:clamp(2rem,6.5vw,3.2rem);line-height:1.08;letter-spacing:-.02em;color:#F7EEDB;margin:0}
+.ff-claim span{color:var(--gold)}
+.ff-deadline{display:inline-block;margin:0;background:var(--red);color:#FFF6EA;font-family:var(--display);font-weight:700;font-size:.95rem;padding:.45rem .9rem;border-radius:999px}
 @media (prefers-reduced-motion:reduce){.ff-pts li,.ff-herotext .btn-mail{opacity:1;transform:none;animation:none}}
 .ffx .ff-list b{color:var(--ink)}
 .ffx .ff-list li{color:var(--soft)}
@@ -434,9 +440,10 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
   <header class="ff-hero2">
    <div class="ff-herotext">
     <picture><img class="mark" src="/logo-rond.png" width="323" height="323" alt="" decoding="async"></picture>
-    <p class="label">Iedere golfer begint met handicap 54</p>
-    <h1 class="ffh"><span class="s">Fifty Fore</span> <span class="c">Club</span></h1>
-    <p class="lede">Een societyclub voor beginners, hoge handicappers en iedereen die vooral een leuke dag op de baan wil. <b>Samen golfen met mensen van jouw niveau, uit je eigen regio en de rest van Nederland.</b></p>
+    <p class="ffh ffh-sm" aria-hidden="true"><span class="s">Fifty Fore</span> <span class="c">Club</span></p>
+    <h1 class="ff-claim">Golfen met mensen van jouw niveau. <span>&euro;49 per jaar.</span></h1>
+    <p class="ff-deadline" id="ffdeadline">Introductieprijs bij aanmelding v&oacute;&oacute;r 1 januari 2027</p>
+    <p class="lede">Een societyclub voor beginners, hoge handicappers en iedereen die vooral een leuke dag op de baan wil. <b>Uit je eigen regio en de rest van Nederland.</b></p>
     <ul class="ff-pts">
      <li><b>Geen duur clublidmaatschap</b></li>
      <li><b>€49 per jaar, greenfee alleen als je speelt</b></li>
@@ -460,17 +467,6 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
     </div>
   </section>
 
-  <section>
-    <p class="label">Waar staan we?</p>
-    <h2>Van aanmelding naar eerste speeldag</h2>
-    <ol class="ff-road">
-      <li class="now"><span class="dot" aria-hidden="true"></span><span class="when">Nu</span><b>Aanmelden</b>Je meldt je gratis en vrijblijvend aan.<span class="here">We zijn hier</span></li>
-      <li><span class="dot" aria-hidden="true"></span><span class="when">Januari 2027</span><b>Kan het?</b>We kijken of er genoeg aanmeldingen zijn om te starten.</li>
-      <li><span class="dot" aria-hidden="true"></span><span class="when">Daarna</span><b>Betaalverzoeken</b>Gaan we door, dan krijg je een betaalverzoek van &euro;49. Komen er te weinig leden, dan krijg je je geld terug.</li>
-      <li><span class="dot" aria-hidden="true"></span><span class="when">Maart 2027</span><b>Eerste speeldagen</b>Landelijke speeldagen, voor alle leden.</li>
-      <li><span class="dot" aria-hidden="true"></span><span class="when">Later</span><b>Je eigen regio</b>Heeft een regio genoeg leden, dan krijgt die een eigen chapter met eigen speeldagen.</li>
-    </ol>
-  </section>
 
   <section>
     <p class="label">Waarom die naam?</p>
@@ -500,7 +496,7 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
     <ul class="ff-list">
       <li><b>1. Je meldt je gratis aan</b>Je geeft je woonplaats door. Zo kunnen we golfers bij elkaar zoeken die dicht bij elkaar wonen, ook als dat over een provinciegrens heen is. Aanmelden is vrijblijvend, we peilen of er genoeg interesse is.</li>
       <li><b>2. In januari kijken we of het kan</b>Zijn er genoeg aanmeldingen om te starten, dan krijg je een betaalverzoek voor een jaar lidmaatschap.</li>
-      <li><b>3. Genoeg leden? Dan gaan we van start</b>We openen de WhatsApp-groepen en plannen de eerste speeldagen, in maart. Betalen er te weinig leden, dan krijg je je geld terug. We denken aan zo&#39;n 50 leden om van start te kunnen.</li>
+      <li><b>3. Genoeg leden? Dan gaan we van start</b>We openen de WhatsApp-groepen en plannen de eerste speeldagen, in maart. Betalen er te weinig leden, dan krijg je je geld terug.</li>
       <li><b>4. Daarna gaat alles via WhatsApp</b>Je komt via WhatsApp in de groep die bij je past, en daar loopt alle communicatie. De speeldagen zijn landelijk. Heeft een regio genoeg leden, dan krijgt die een eigen chapter met eigen speeldagen.</li>
       <li><b>Help je mee?</b>Een chapter loopt het best met iemand uit de buurt. Vink bij je aanmelding aan als je wilt helpen organiseren.</li>
     </ul>
@@ -523,11 +519,23 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
     <h2>&euro;49 per jaar als je je v&oacute;&oacute;r 1 januari 2027 aanmeldt</h2>
     <div class="ff-price">
       <p class="body"><b>Aanmelden is gratis.</b> Je betaalt pas als we doorgaan en jij besluit mee te doen.</p>
-      <p class="body"><b>Geld terug als we niet starten.</b> Komen er te weinig betalende leden, dan gaat het niet door en krijg je je geld terug. We doen het zo omdat dit ons eerste jaar is.</p>
+      <p class="body"><b>Geld terug als we niet starten.</b> Komen er te weinig betalende leden, dan gaat het niet door en krijg je je geld terug. We denken aan zo&#39;n 50 leden om van start te kunnen. We doen het zo omdat dit ons eerste jaar is.</p>
       <p class="body"><b>Introductieprijs.</b> Meld je je v&oacute;&oacute;r 1 januari 2027 aan, dan betaal je &euro;49 voor je eerste jaar.</p>
       <p class="body"><b>Per jaar.</b> Aan het eind van je jaar krijg je een nieuw betaalverzoek. Verleng je niet, dan stopt je lidmaatschap en ga je uit de WhatsApp-groepen.</p>
       <p class="body" style="margin:0"><b>Je greenfee betaal je apart</b>, aan de baan, alleen als je meespeelt. Wij doen ons best om korting te regelen op de greenfees. Verdere kosten zoals golfcarts, ballen en drankjes zijn niet inbegrepen.</p>
     </div>
+  </section>
+
+  <section>
+    <p class="label">Waar staan we?</p>
+    <h2>Van aanmelding naar eerste speeldag</h2>
+    <ol class="ff-road">
+      <li class="now"><span class="dot" aria-hidden="true"></span><span class="when">Nu</span><b>Aanmelden</b>Je meldt je gratis en vrijblijvend aan.<span class="here">We zijn hier</span></li>
+      <li><span class="dot" aria-hidden="true"></span><span class="when">Januari 2027</span><b>Kan het?</b>We kijken of er genoeg aanmeldingen zijn om te starten.</li>
+      <li><span class="dot" aria-hidden="true"></span><span class="when">Daarna</span><b>Betaalverzoeken</b>Gaan we door, dan krijg je een betaalverzoek van &euro;49. Komen er te weinig leden, dan krijg je je geld terug.</li>
+      <li><span class="dot" aria-hidden="true"></span><span class="when">Maart 2027</span><b>Eerste speeldagen</b>Landelijke speeldagen, voor alle leden.</li>
+      <li><span class="dot" aria-hidden="true"></span><span class="when">Later</span><b>Je eigen regio</b>Heeft een regio genoeg leden, dan krijgt die een eigen chapter met eigen speeldagen.</li>
+    </ol>
   </section>
 
   <section id="golftaal">
@@ -650,5 +658,12 @@ f.addEventListener('submit',function(ev){ev.preventDefault();
 </svg>
 </div>
 
+<script>
+(function(){var el=document.getElementById('ffdeadline');if(!el)return;
+var end=new Date('2027-01-01T00:00:00+01:00'),now=new Date();
+var d=Math.ceil((end-now)/864e5);
+if(d<=0){el.style.display='none';return;}
+el.textContent=d===1?'Laatste dag: \u20ac49 introductieprijs':'Nog '+d+' dagen \u20ac49 introductieprijs';})();
+</script>
 </body>
 </html>
