@@ -442,7 +442,7 @@ background:linear-gradient(180deg,#26355A 0%,#1F2A44 40%,#19223B 100%);color:var
     <picture><img class="mark" src="/logo-rond.png" width="323" height="323" alt="" decoding="async"></picture>
     <p class="ffh ffh-sm" aria-hidden="true"><span class="s">Fifty Fore</span> <span class="c">Club</span></p>
     <h1 class="ff-claim">Golfen met mensen van jouw niveau. <span>&euro;49 per jaar.</span></h1>
-    <p class="ff-deadline" id="ffdeadline">Introductieprijs bij aanmelding v&oacute;&oacute;r 1 januari 2027</p>
+    <p class="ff-deadline" id="ffdeadline">&euro;49 tot 1 januari 2027, daarna &euro;89</p>
     <p class="lede">Een societyclub voor beginners, hoge handicappers en iedereen die vooral een leuke dag op de baan wil. <b>Uit je eigen regio en de rest van Nederland.</b></p>
     <ul class="ff-pts">
      <li><b>Geen duur clublidmaatschap</b></li>
@@ -663,7 +663,7 @@ f.addEventListener('submit',function(ev){ev.preventDefault();
 var end=new Date('2027-01-01T00:00:00+01:00'),now=new Date();
 var d=Math.ceil((end-now)/864e5);
 if(d<=0){el.style.display='none';return;}
-el.textContent=d===1?'Laatste dag: \u20ac49 introductieprijs':'Nog '+d+' dagen \u20ac49 introductieprijs';})();
+el.textContent=d===1?'Laatste dag \u20ac49, daarna \u20ac89':'Nog '+d+' dagen \u20ac49, daarna \u20ac89';})();
 </script>
 </body>
 </html>
