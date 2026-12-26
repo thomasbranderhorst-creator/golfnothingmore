@@ -113,7 +113,7 @@ footer a{color:var(--mark)}
 
 <div class="signup" style="margin-left:auto;margin-right:auto">
   <h3>Golf je mee met de Fifty Fore Club?</h3>
-  <p>Samen golfen met beginners en hoge handicappers, zonder wedstrijddruk. Meld je v&oacute;&oacute;r 1 januari 2027 aan, dan betaal je &euro;49 voor je eerste jaar.</p>
+  <p>Samen golfen met beginners en hoge handicappers, zonder wedstrijddruk. <span data-jan="Het lidmaatschap kost &amp;euro;54 per jaar.">Meld je v&oacute;&oacute;r 1 januari 2027 aan, dan betaal je &euro;49 voor je eerste jaar.</span></p>
   <a class="cta" href="/nl/fiftyfore/#aanmelden">Meld je aan</a>
 </div>
 
@@ -122,5 +122,8 @@ footer a{color:var(--mark)}
 </footer>
 
 </div>
+<script>
+(function(){if(new Date()>=new Date('2027-01-01T00:00:00+01:00')){document.querySelectorAll('[data-jan]').forEach(function(x){x.innerHTML=x.getAttribute('data-jan')});}})();
+</script>
 </body>
 </html>
